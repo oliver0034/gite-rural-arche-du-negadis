@@ -81,10 +81,129 @@
 </script>
 
 <!-- Fonts — Playfair Display (titres, "Classic Elegant" — ui-ux-pro-max, validé client) + Inter (corps) -->
+<link rel="preload" as="image" type="image/avif" fetchpriority="high" imagesrcset="images/opt/g-coucher-soleil-t2-640.avif 640w, images/opt/g-coucher-soleil-t2-960.avif 960w, images/opt/g-coucher-soleil-t2-1280.avif 1280w, images/opt/g-coucher-soleil-t2-1600.avif 1600w" imagesizes="112vw">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,500;0,600;0,700;1,500&family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
 
+<style id="fx-bibliotheque">
+:root{
+--fx-c1:#f4c156;
+--fx-c2:#e0567a;
+--fx-c3:#5b7cfa;
+--fx-fond:#0b0d12;
+--fx-texte:#eef1f6;
+--fx-doux:#9aa3b2;
+--fx-ligne:rgba(255,255,255,.12);
+--fx-vitesse:1;
+--fx-duree:.8s;
+--fx-ease:cubic-bezier(.2,.7,.2,1);
+--fx-intensite:1;
+}
+.fx-horsecran,.fx-horsecran *{animation-play-state:paused!important}
+@media (prefers-reduced-motion:reduce){
+[data-fx],[data-fx] *{animation-duration:.001s!important;animation-iteration-count:1!important;transition-duration:.001s!important}
+}
+.fx-reduit [data-fx],.fx-reduit [data-fx] *{animation-duration:.001s!important;animation-iteration-count:1!important;transition-duration:.001s!important}
+.fx-palette-ambre{--fx-c1:#c9a05a;--fx-c2:#ddb97a;--fx-c3:#8f9a6a;--fx-fond:#13130e;--fx-texte:#f0e8d8;--fx-doux:#b8ad98;--fx-ligne:rgba(240,232,216,.14)}
+.fx-palette-terre{--fx-c1:#c8743f;--fx-c2:#e0a96d;--fx-c3:#7d8b5a;--fx-fond:#1a140f;--fx-texte:#f3e9dc;--fx-doux:#b9a893;--fx-ligne:rgba(243,233,220,.14)}
+.fx-palette-ivoire{--fx-c1:#9a6b2f;--fx-c2:#c49a5a;--fx-c3:#5f6f4a;--fx-fond:#f6f1e7;--fx-texte:#231d15;--fx-doux:#6b6153;--fx-ligne:rgba(35,29,21,.14)}
+.fx-ken-burns{position:absolute;inset:0;overflow:hidden;z-index:0;pointer-events:none;background:var(--fx-fond,#0b0d12)}
+.fx-ken-burns>.fx-kb-image{position:absolute;inset:-6%;background:var(--fx-image,none) center/cover no-repeat;
+transform-origin:var(--fx-kb-origine,50% 50%);
+animation:fx-ken-burns-zoom calc(var(--fx-kb-duree,22s) / var(--fx-vitesse,1)) ease-in-out infinite alternate}
+.fx-ken-burns>.fx-kb-vignette{position:absolute;inset:0;
+background:radial-gradient(ellipse at center,transparent 45%,rgba(0,0,0,.65));
+animation:fx-ken-burns-respire 7s ease-in-out infinite}
+.fx-ken-burns>.fx-kb-grain{position:absolute;inset:-50%;opacity:var(--fx-kb-grain,.13);
+background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='160' height='160'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.9' numOctaves='2' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
+animation:fx-ken-burns-grain .8s steps(4) infinite}
+.fx-ken-burns[data-fx-grain="false"]>.fx-kb-grain{display:none}
+.fx-ken-burns[data-fx-vignette="false"]>.fx-kb-vignette{display:none}
+@keyframes fx-ken-burns-zoom{from{transform:scale(1) translate(0,0)}to{transform:scale(var(--fx-kb-zoom,1.14)) translate(var(--fx-kb-dx,-3%),var(--fx-kb-dy,-2%))}}
+@keyframes fx-ken-burns-respire{0%,100%{opacity:.75}50%{opacity:1}}
+@keyframes fx-ken-burns-grain{0%{transform:translate(0,0)}25%{transform:translate(-5%,3%)}50%{transform:translate(4%,-4%)}75%{transform:translate(-2%,5%)}100%{transform:translate(0,0)}}
+.fx-ken-burns img.fx-kb-image{position:absolute;top:-6%;left:-6%;width:112%;height:112%;max-width:none;display:block;
+object-fit:cover;object-position:var(--fx-kb-origine,50% 50%);transform-origin:var(--fx-kb-origine,50% 50%);
+animation:fx-ken-burns-zoom calc(var(--fx-kb-duree,22s) / var(--fx-vitesse,1)) ease-in-out infinite alternate}
+.fx-ken-burns picture{display:contents}
+@media (prefers-reduced-motion:reduce){.fx-ken-burns>i,.fx-ken-burns img.fx-kb-image{animation:none!important}.fx-ken-burns>.fx-kb-image,.fx-ken-burns img.fx-kb-image{transform:scale(1.04)}}
+.fx-reduit .fx-ken-burns>i,.fx-reduit .fx-ken-burns img.fx-kb-image{animation:none!important}
+.fx-reduit .fx-ken-burns>.fx-kb-image,.fx-reduit .fx-ken-burns img.fx-kb-image{transform:scale(1.04)}
+.fx-heure-doree{position:absolute;inset:0;pointer-events:none;overflow:hidden;z-index:1}
+.fx-heure-doree i{position:absolute;inset:0;display:block}
+.fx-heure-doree .fx-hd-voile{background:linear-gradient(180deg,#24324f 0%,#2c3550 55%,#1a2033 100%);mix-blend-mode:color;opacity:0}
+.fx-heure-doree .fx-hd-soleil{
+background:radial-gradient(circle at var(--fx-hd-x,60%) var(--fx-hd-y,45%),
+color-mix(in srgb,var(--fx-hd-chaud,var(--fx-c2,#ffd27a)) 70%,transparent) 0,
+color-mix(in srgb,var(--fx-hd-chaud,var(--fx-c2,#ffd27a)) 28%,transparent) calc(var(--fx-hd-rayon,42%) * .3),
+transparent var(--fx-hd-rayon,42%));
+mix-blend-mode:screen;transform-origin:var(--fx-hd-x,60%) var(--fx-hd-y,45%);opacity:.85}
+.fx-heure-doree .fx-hd-chaleur{background:linear-gradient(0deg,color-mix(in srgb,var(--fx-c1,#f4c156) 22%,transparent),transparent 55%);mix-blend-mode:soft-light}
+.fx-heure-doree.fx-hd-joue .fx-hd-voile{animation:fx-hd-retrait calc(var(--fx-hd-duree,2.8s) / var(--fx-vitesse,1)) cubic-bezier(.4,0,.2,1) .15s both}
+.fx-heure-doree.fx-hd-joue .fx-hd-soleil{animation:fx-hd-allume calc(var(--fx-hd-duree,2.8s) / var(--fx-vitesse,1)) ease-out .3s both,
+fx-hd-respire calc(7s / var(--fx-vitesse,1)) ease-in-out calc(var(--fx-hd-duree,2.8s) / var(--fx-vitesse,1) + .3s) infinite alternate}
+@keyframes fx-hd-retrait{from{opacity:var(--fx-hd-froid,.6)}to{opacity:0}}
+@keyframes fx-hd-allume{from{opacity:0;transform:scale(.7)}to{opacity:.85;transform:scale(1)}}
+@keyframes fx-hd-respire{from{opacity:.85;transform:scale(1)}to{opacity:1;transform:scale(1.07)}}
+@media (prefers-reduced-motion:reduce){.fx-heure-doree .fx-hd-voile,.fx-heure-doree .fx-hd-soleil{animation:none!important}
+.fx-heure-doree .fx-hd-voile{opacity:0}.fx-heure-doree .fx-hd-soleil{opacity:.85;transform:none}}
+.fx-reduit .fx-heure-doree .fx-hd-voile,.fx-reduit .fx-heure-doree .fx-hd-soleil{animation:none!important}
+.fx-reduit .fx-heure-doree .fx-hd-voile{opacity:0}.fx-reduit .fx-heure-doree .fx-hd-soleil{opacity:.85;transform:none}
+.fx-titre-mot-a-mot .fx-tmm-mot{display:inline-block;opacity:0;transform:translateY(.55em);filter:blur(8px)}
+.fx-titre-mot-a-mot.fx-tmm-joue .fx-tmm-mot{animation:fx-titre-mot-a-mot-in calc(.7s / var(--fx-vitesse,1)) cubic-bezier(.22,1,.36,1) forwards;
+animation-delay:calc((var(--fx-tmm-depart,0ms) + var(--d) * var(--fx-tmm-delai,70ms)) / var(--fx-vitesse,1))}
+@keyframes fx-titre-mot-a-mot-in{to{opacity:1;transform:none;filter:blur(0)}}
+.fx-titre-mot-a-mot.fx-tmm-degrade,.fx-titre-mot-a-mot .fx-tmm-degrade{background:linear-gradient(90deg,var(--fx-texte,#eef1f6),var(--fx-c1,#f4c156),var(--fx-c3,#5b7cfa),var(--fx-texte,#eef1f6));
+background-size:300% 100%;-webkit-background-clip:text;background-clip:text;color:transparent;
+animation:fx-titre-mot-a-mot-flux calc(6s / var(--fx-vitesse,1)) linear infinite}
+@keyframes fx-titre-mot-a-mot-flux{to{background-position:-300% 0}}
+.fx-titre-mot-a-mot.fx-tmm-reflet,.fx-titre-mot-a-mot .fx-tmm-reflet{background:linear-gradient(105deg,var(--fx-texte,#eef1f6) 42%,var(--fx-c1,#f4c156) 50%,var(--fx-texte,#eef1f6) 58%);
+background-size:260% 100%;background-position:120% 0;-webkit-background-clip:text;background-clip:text;color:transparent;
+animation:fx-titre-mot-a-mot-reflet calc(1.6s / var(--fx-vitesse,1)) ease-out both}
+@keyframes fx-titre-mot-a-mot-reflet{to{background-position:-30% 0}}
+@media (prefers-reduced-motion:reduce){
+.fx-titre-mot-a-mot .fx-tmm-mot{animation:none!important;opacity:1;transform:none;filter:none}
+.fx-titre-mot-a-mot.fx-tmm-degrade,.fx-titre-mot-a-mot .fx-tmm-degrade{animation:none!important;background-position:30% 0}
+.fx-titre-mot-a-mot.fx-tmm-reflet,.fx-titre-mot-a-mot .fx-tmm-reflet{animation:none!important;background-position:-30% 0}
+}
+.fx-reduit .fx-titre-mot-a-mot .fx-tmm-mot{animation:none!important;opacity:1;transform:none;filter:none}
+.fx-reduit .fx-titre-mot-a-mot.fx-tmm-degrade,.fx-reduit .fx-titre-mot-a-mot .fx-tmm-degrade{animation:none!important;background-position:30% 0}
+.fx-reduit .fx-titre-mot-a-mot.fx-tmm-reflet,.fx-reduit .fx-titre-mot-a-mot .fx-tmm-reflet{animation:none!important;background-position:-30% 0}
+.fx-intertitre-revele{position:relative;display:inline-block;padding-bottom:16px;
+background-image:linear-gradient(115deg,transparent 42%,var(--fx-ir-reflet,color-mix(in srgb,var(--fx-c3,#5b7cfa) 40%,#fff)) 50%,transparent 58%),linear-gradient(var(--fx-texte,#eef1f6),var(--fx-texte,#eef1f6));
+background-size:250% 100%,100% 100%;background-position:130% 0,0 0;background-repeat:no-repeat;
+-webkit-background-clip:text;background-clip:text;color:transparent}
+.fx-intertitre-revele::after{content:"";position:absolute;left:0;bottom:0;height:3px;width:68px;border-radius:2px;
+background:linear-gradient(90deg,var(--fx-c3,#5b7cfa),var(--fx-c1,#f4c156));box-shadow:0 0 12px color-mix(in srgb,var(--fx-c3,#5b7cfa) 60%,transparent)}
+.fx-intertitre-revele.fx-ir-pret{filter:blur(10px);opacity:0;transform:translateY(28px);
+transition:opacity calc(.7s / var(--fx-vitesse,1)),transform calc(.7s / var(--fx-vitesse,1)),filter calc(.9s / var(--fx-vitesse,1))}
+.fx-intertitre-revele.fx-ir-pret::after{transform:scaleX(0);transform-origin:left;
+transition:transform calc(.9s / var(--fx-vitesse,1)) cubic-bezier(.22,1,.36,1) calc(.25s / var(--fx-vitesse,1))}
+.fx-intertitre-revele.fx-ir-pret.fx-ir-vu{filter:none;opacity:1;transform:none;animation:fx-intertitre-revele-reflet calc(1.4s / var(--fx-vitesse,1)) ease-out calc(.35s / var(--fx-vitesse,1)) both}
+.fx-intertitre-revele.fx-ir-pret.fx-ir-vu::after{transform:scaleX(1)}
+@keyframes fx-intertitre-revele-reflet{from{background-position:130% 0,0 0}to{background-position:-160% 0,0 0}}
+@media (prefers-reduced-motion:reduce){
+.fx-intertitre-revele.fx-ir-pret{filter:none;opacity:1;transform:none;transition:none;animation:none!important}
+.fx-intertitre-revele.fx-ir-pret::after{transform:none;transition:none}
+}
+.fx-reduit .fx-intertitre-revele.fx-ir-pret{filter:none;opacity:1;transform:none;transition:none;animation:none!important}
+.fx-reduit .fx-intertitre-revele.fx-ir-pret::after{transform:none;transition:none}
+.fx-intertitre-revele.fx-ir-bloc{display:block;width:fit-content}
+.fx-intertitre-revele.fx-ir-centre{margin-left:auto;margin-right:auto;text-align:center}
+.fx-intertitre-revele.fx-ir-centre::after{left:50%;margin-left:-34px}
+.fx-intertitre-revele.fx-ir-pret.fx-ir-centre::after{transform-origin:center}
+.fx-intertitre-revele.fx-ir-em em{-webkit-text-fill-color:var(--fx-ir-em,var(--fx-c1,#f4c156));color:var(--fx-ir-em,var(--fx-c1,#f4c156))}
+.fx-route-tracee{display:block;width:100%}
+.fx-route-tracee svg{display:block;width:100%;height:auto;overflow:visible}
+.fx-route-tracee .fx-rt-fond{fill:none;stroke:var(--fx-ligne);stroke-width:var(--fx-rt-epaisseur,4);stroke-linecap:round}
+.fx-route-tracee .fx-rt-trace{fill:none;stroke:var(--fx-c1);stroke-width:var(--fx-rt-epaisseur,4);stroke-linecap:round}
+.fx-route-tracee .fx-rt-braise{fill:var(--fx-rt-braise,var(--fx-texte));opacity:0;
+filter:drop-shadow(0 0 6px var(--fx-c1)) drop-shadow(0 0 12px var(--fx-c2))}
+@media (prefers-reduced-motion:reduce){.fx-route-tracee .fx-rt-braise{display:none}}
+.fx-reduit .fx-route-tracee .fx-rt-braise{display:none}
+.fx-route-tracee .fx-rt-etape{fill:var(--fx-fond);stroke:var(--fx-c1);stroke-width:2}
+</style>
 <style>
   /* ═══════════════════════════════════════════════════════════
      TOKENS — Charte officielle du client (reprise exacte de
@@ -118,7 +237,7 @@
   *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
   html { scroll-behavior: smooth; font-size: 16px; }
   body {
-    font-family: 'Inter', sans-serif;
+    font-family: 'Inter', 'Inter repli', sans-serif;
     background: var(--bg);
     color: var(--text);
     line-height: 1.7;
@@ -130,7 +249,7 @@
   :focus-visible { outline: 3px solid var(--focus); outline-offset: 2px; border-radius: 4px; }
 
   h1, h2, h3, h4 {
-    font-family: 'Playfair Display', serif;
+    font-family: 'Playfair Display', 'Playfair repli', serif;
     color: var(--cream);
     line-height: 1.2;
     font-weight: 600;
@@ -182,7 +301,7 @@
   .btn {
     display: inline-flex; align-items: center; justify-content: center; gap: 0.55rem;
     min-height: 48px; padding: 0.9rem 1.8rem; border-radius: 50px;
-    font-family: 'Inter', sans-serif; font-size: 0.92rem; font-weight: 600;
+    font-family: 'Inter', 'Inter repli', sans-serif; font-size: 0.92rem; font-weight: 600;
     text-decoration: none; cursor: pointer; border: 2px solid transparent;
     transition: transform 0.25s ease-out, box-shadow 0.25s ease-out, background 0.25s ease-out, color 0.25s ease-out, border-color 0.25s ease-out;
   }
@@ -210,8 +329,8 @@
   }
   .nav-logo { display: flex; align-items: center; gap: 0.7rem; text-decoration: none; }
   .nav-logo img { height: 46px; width: 46px; object-fit: contain; border-radius: 50%; flex-shrink: 0; filter: drop-shadow(0 1px 6px rgba(201,160,90,0.25)); }
-  .nav-logo-text { font-family: 'Playfair Display', serif; font-size: 1rem; font-weight: 700; color: var(--cream); line-height: 1.15; }
-  .nav-logo-text span { display: block; font-family: 'Inter', sans-serif; font-size: 0.65rem; font-weight: 500; letter-spacing: 0.1em; text-transform: uppercase; color: var(--gold); }
+  .nav-logo-text { font-family: 'Playfair Display', 'Playfair repli', serif; font-size: 1rem; font-weight: 700; color: var(--cream); line-height: 1.15; }
+  .nav-logo-text span { display: block; font-family: 'Inter', 'Inter repli', sans-serif; font-size: 0.65rem; font-weight: 500; letter-spacing: 0.1em; text-transform: uppercase; color: var(--gold); }
   .nav-links { display: flex; gap: 2.2rem; list-style: none; align-items: center; }
   .nav-links a { text-decoration: none; color: var(--text-dim); font-size: 0.9rem; font-weight: 500; transition: color 0.2s; }
   .nav-links a:hover { color: var(--gold); }
@@ -314,7 +433,7 @@
   .hero-actions { display: flex; flex-wrap: wrap; gap: 1rem; margin-top: 2.2rem; }
   .hero-stats { display: flex; gap: 2rem; margin-top: 3rem; flex-wrap: wrap; border-top: 1px solid rgba(201,160,90,0.3); padding-top: 1.8rem; }
   .hero-stat { color: #fff; }
-  .hero-stat b { font-family: 'Playfair Display', serif; font-size: 1.6rem; display: block; color: var(--gold); }
+  .hero-stat b { font-family: 'Playfair Display', 'Playfair repli', serif; font-size: 1.6rem; display: block; color: var(--gold); }
   .hero-stat span { font-size: 0.75rem; text-transform: uppercase; letter-spacing: 0.08em; color: rgba(232,222,202,0.7); }
 
   /* Indicateur scroll animé */
@@ -445,8 +564,8 @@
   .gite-card:hover .feat { border-color: rgba(201,160,90,0.18); }
   .feat svg { width: 14px; height: 14px; color: var(--gold); flex-shrink: 0; }
   .gite-footer { display: flex; align-items: center; justify-content: space-between; gap: 1rem; padding-top: 1.4rem; border-top: 1px solid var(--border); flex-wrap: wrap; }
-  .gite-price { font-family: 'Playfair Display', serif; font-size: 1.35rem; color: var(--cream); }
-  .gite-price span { font-size: 0.78rem; color: var(--text-dim); font-family: 'Inter', sans-serif; font-weight: 400; }
+  .gite-price { font-family: 'Playfair Display', 'Playfair repli', serif; font-size: 1.35rem; color: var(--cream); }
+  .gite-price span { font-size: 0.78rem; color: var(--text-dim); font-family: 'Inter', 'Inter repli', sans-serif; font-weight: 400; }
 
   /* ═══ DOMAINE ═══ */
   .domaine-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 4rem; align-items: center; }
@@ -473,7 +592,7 @@
   .pillar:hover { border-color: var(--gold-border); transform: translateX(6px); }
   .pillar-icon { width: 42px; height: 42px; border-radius: 50%; background: var(--gold-dim); display: flex; align-items: center; justify-content: center; flex-shrink: 0; }
   .pillar-icon svg { width: 22px; height: 22px; color: var(--gold); }
-  .pillar h4 { font-family: 'Inter', sans-serif; font-size: 0.92rem; font-weight: 700; color: var(--cream); margin-bottom: 0.2rem; }
+  .pillar h4 { font-family: 'Inter', 'Inter repli', sans-serif; font-size: 0.92rem; font-weight: 700; color: var(--cream); margin-bottom: 0.2rem; }
   .pillar p { font-size: 0.85rem; color: var(--text-dim); margin: 0; }
 
   /* ═══ GALLERY ═══ */
@@ -540,7 +659,7 @@
   .dist-item:hover { border-color: var(--gold-border); transform: translateX(5px); }
   .dist-name { display: flex; align-items: center; gap: 0.7rem; font-size: 0.9rem; color: var(--cream); font-weight: 500; }
   .dist-name svg { width: 18px; height: 18px; color: var(--gold); flex-shrink: 0; }
-  .dist-time { font-family: 'Playfair Display', serif; font-size: 1.05rem; color: var(--gold); font-weight: 600; }
+  .dist-time { font-family: 'Playfair Display', 'Playfair repli', serif; font-size: 1.05rem; color: var(--gold); font-weight: 600; }
   .map-box {
     border-radius: var(--radius-lg); border: 1px solid var(--gold-border);
     min-height: 380px; background: var(--bg-3);
@@ -593,7 +712,7 @@
     width: 100%; min-height: 44px; text-align: left; padding: 1.1rem 1.3rem;
     background: none; border: none; cursor: pointer;
     display: flex; justify-content: space-between; align-items: center; gap: 1rem;
-    font-family: 'Inter', sans-serif; font-size: 0.95rem; font-weight: 600; color: var(--cream);
+    font-family: 'Inter', 'Inter repli', sans-serif; font-size: 0.95rem; font-weight: 600; color: var(--cream);
   }
   .faq-icon { flex-shrink: 0; width: 22px; height: 22px; color: var(--gold); transition: transform 0.25s ease-out; }
   .faq-item[data-open="true"] .faq-icon { transform: rotate(45deg); }
@@ -623,7 +742,7 @@
   input, select, textarea {
     width: 100%; padding: 0.8rem 1rem; min-height: 44px;
     background: rgba(255,255,255,0.04); border: 1px solid rgba(255,255,255,0.14); border-radius: 10px;
-    font-family: 'Inter', sans-serif; font-size: 0.92rem; color: var(--cream); outline: none;
+    font-family: 'Inter', 'Inter repli', sans-serif; font-size: 0.92rem; color: var(--cream); outline: none;
     transition: border-color 0.2s, box-shadow 0.2s;
   }
   input::placeholder, textarea::placeholder { color: var(--text-dim); }
@@ -643,7 +762,7 @@
   .footer-brand p { font-size: 0.85rem; line-height: 1.8; max-width: 320px; }
   .footer-addr { font-size: 0.8rem; margin-top: 1rem; line-height: 1.7; }
   .footer-addr a { color: var(--gold); text-decoration: none; }
-  .footer-col h4 { font-family: 'Inter', sans-serif; font-size: 0.72rem; font-weight: 700; text-transform: uppercase; letter-spacing: 0.12em; color: var(--gold); margin-bottom: 1.2rem; }
+  .footer-col h4 { font-family: 'Inter', 'Inter repli', sans-serif; font-size: 0.72rem; font-weight: 700; text-transform: uppercase; letter-spacing: 0.12em; color: var(--gold); margin-bottom: 1.2rem; }
   .footer-col ul { list-style: none; }
   .footer-col li { margin-bottom: 0.6rem; }
   .footer-col a { color: var(--text-dim); text-decoration: none; font-size: 0.85rem; transition: color 0.2s; }
@@ -698,7 +817,206 @@
     }
     .usp-strip { gap: 1.2rem; }
   }
+
+  @font-face { font-family: 'Inter repli'; src: local('Arial'), local('Liberation Sans'), local('Helvetica'); size-adjust: 105.7%; ascent-override: 91.7%; descent-override: 22.9%; line-gap-override: 0%; }
+  @font-face { font-family: 'Playfair repli'; src: local('Times New Roman'), local('Liberation Serif'), local('Times'); size-adjust: 107%; ascent-override: 101.1%; descent-override: 23.5%; line-gap-override: 0%; }
+
+  /* ═══════════════════════════════════════════════════════════
+     REFONTE « L'HEURE DORÉE SUR LES VIGNES » (05/12/2026) — surcouche de mise en forme.
+     Charte inchangée : noir chaud, or, vert de vigne ; Playfair Display + Inter.
+     Le héros se couche au chargement ; la page glisse de l'heure dorée à la nuit ;
+     bandes « terre » aux bords fondus ; la route tracée signe la localisation.
+     Effets : ken-burns, heure-doree, titre-mot-a-mot, intertitre-revele, route-tracee (bibliothèque maison, inline).
+  ═══════════════════════════════════════════════════════════ */
+  :root {
+    --fx-c1: #c9a05a; --fx-c2: #f2c77e; --fx-c3: #8f9a6a;
+    --fx-texte: #f0e8d8; --fx-fond: #13130e; --fx-ligne: rgba(240,232,216,0.14);
+    --fx-ir-reflet: #f6dca8; --fx-ir-em: var(--gold-light);
+    --terre: #1d1810;
+    --nuit: #0f1013;
+  }
+  /* La page glisse de l'heure dorée (haut) à la nuit (pied de page) */
+  body { background: linear-gradient(180deg, #13130e 0%, #17140e 30%, #1a150e 55%, #141310 80%, var(--nuit) 100%); }
+
+  /* ── Typographie ── */
+  h2 { font-size: clamp(2.05rem, 4.4vw, 3.1rem); letter-spacing: -0.014em; line-height: 1.12; font-weight: 600; }
+  h2.fx-intertitre-revele { padding-bottom: 22px; margin-bottom: 0.35rem; }
+  .eyebrow {
+    font-family: 'Playfair Display', 'Playfair repli', serif; font-style: italic; font-weight: 500;
+    font-size: 1.08rem; letter-spacing: 0; text-transform: none; color: var(--gold-light);
+    margin-bottom: 0.7rem; display: flex;
+  }
+  .eyebrow::before { display: none; }
+  .center .lead { margin-left: auto; margin-right: auto; }
+  .lead { font-size: 1.08rem; line-height: 1.75; }
+
+  /* ═══ HÉROS : le soleil se couche sur les vignes ═══ */
+  .hero { min-height: calc(100vh - 79px); min-height: calc(100svh - 79px); align-items: flex-end; padding: 4.5rem 0 0; }
+  .hero-bg.fx-ken-burns { background: #1a1a22; }
+  .hero-bg::after, .hero-veil, .hero-scroll { display: none; }
+  .hero-overlay {
+    background:
+      linear-gradient(90deg, rgba(15,13,9,0.78) 0%, rgba(15,13,9,0.42) 42%, rgba(15,13,9,0) 68%),
+      linear-gradient(0deg, rgba(19,19,14,0.98) 0%, rgba(19,19,14,0.72) 22%, rgba(19,19,14,0) 52%);
+    z-index: 2;
+  }
+  .hero-content { z-index: 3; max-width: none; width: 100%; padding: 0 6vw 3.2rem; }
+  .hero-content > .eyebrow, .hero-content > h1, .hero-content > .lead, .hero-content > .hero-actions { max-width: 50rem; }
+  .hero h1 { font-size: clamp(3rem, 7vw, 6.6rem); line-height: 0.95; letter-spacing: -0.028em; font-weight: 600; margin-bottom: 1.4rem; }
+  .hm { overflow: visible; }
+  .hm-i, .hero h1 .hm:first-of-type .hm-i { transform: none; animation: none; }
+  .hero h1 .hm:first-of-type .hm-i { text-shadow: 0 2px 30px rgba(10,8,4,0.45); }
+  .hero h1 em {
+    display: block; margin-top: 0.55rem;
+    font-size: 0.44em; line-height: 1.2; letter-spacing: 0; font-weight: 500;
+    color: var(--gold-light); -webkit-text-fill-color: currentColor;
+    background: none; animation: none; transform: none; filter: drop-shadow(0 2px 10px rgba(0,0,0,0.55));
+  }
+  .hero h1 em.fx-tmm-reflet { --fx-texte: #ddb97a; --fx-c1: #fff3d6; -webkit-text-fill-color: transparent; }
+  .hero .lead { max-width: 36rem; font-size: 1.1rem; }
+  .hero-actions { margin-top: 2rem; }
+
+  /* Ligne d'horizon : se trace sous le titre et porte les chiffres du domaine */
+  .hero-stats {
+    position: relative; display: grid; grid-template-columns: repeat(4, minmax(0, 13rem));
+    gap: 0; margin-top: 2.6rem; padding-top: 1.3rem; border-top: 0;
+  }
+  .hero-stats .horizon {
+    position: absolute; top: 0; left: 0; width: calc(100vw - 12vw); height: 1px;
+    background: linear-gradient(90deg, var(--gold) 0%, rgba(221,185,122,0.85) 45%, rgba(201,160,90,0.12) 100%);
+    transform-origin: left; animation: horizonTrace 1.8s cubic-bezier(0.65, 0, 0.35, 1) 1.1s both;
+  }
+  @keyframes horizonTrace { from { transform: scaleX(0); } to { transform: scaleX(1); } }
+  .hero-stat { position: relative; padding: 0 1.2rem 0 0; }
+  .hero-stat::before { content: ''; position: absolute; top: -1.3rem; left: 0; width: 1px; height: 0.55rem; background: var(--gold); }
+  .hero-stat b { font-size: clamp(1.5rem, 2.4vw, 2.1rem); font-weight: 600; line-height: 1.1; }
+  .hero-stat span { text-transform: none; letter-spacing: 0; font-size: 0.88rem; color: rgba(240,232,216,0.78); }
+
+  /* ═══ BANDEAU D'ATOUTS : une ligne posée, pas une boîte ═══ */
+  .usp-strip { background: transparent; border-top: 0; border-bottom: 1px solid rgba(201,160,90,0.18); }
+
+  /* ═══ RYTHME : respirations variables, bandes « terre » aux bords fondus ═══ */
+  section { padding: 7rem 0; }
+  .video-section { padding: 8.5rem 0 7.5rem; }
+  #domaine { padding: 9rem 0 8rem; }
+  #localisation { padding: 9rem 0 8rem; }
+  #contact { padding: 9rem 0 8rem; }
+  .s-alt {
+    background: linear-gradient(180deg, rgba(29,24,16,0) 0, var(--terre) 8rem, var(--terre) calc(100% - 8rem), rgba(29,24,16,0) 100%);
+  }
+  #faq.s-alt { background: linear-gradient(180deg, rgba(29,24,16,0) 0, rgba(29,24,16,0.75) 8rem, rgba(29,24,16,0.75) calc(100% - 8rem), rgba(29,24,16,0) 100%); }
+
+  /* ── Vidéo ── */
+  .video-wrapper { max-width: 1000px; border-radius: 10px; margin-top: 3.6rem; }
+
+  /* ── Logements : moins « carte », plus photographie ── */
+  .gites-grid { gap: 2.6rem; margin-top: 4.2rem; }
+  .gite-card { border-radius: 6px 6px var(--radius-lg) var(--radius-lg); background: rgba(19,19,14,0.55); }
+  .gite-img-wrap { height: 340px; }
+  .gite-tag { text-transform: none; letter-spacing: 0; font-size: 0.8rem; font-weight: 600; }
+
+  /* ── Domaine : les deux photos (enveloppées dans <picture>) ── */
+  .dom-stack > picture:first-child img { width: 76%; height: 380px; top: 0; left: 0; right: auto; bottom: auto; border: 0; }
+  .dom-stack > picture:last-child img { width: 55%; height: 260px; bottom: 0; right: 0; top: auto; left: auto; border: 4px solid var(--bg); }
+  .pillar { background: rgba(37,37,24,0.6); }
+
+  /* ── Galerie : s'ouvre presque bord à bord ── */
+  #galerie .container { max-width: 1440px; padding: 0 2.5vw; }
+  #galerie .center { padding: 0 2.5vw; }
+  .gallery-grid { grid-auto-rows: clamp(180px, 17vw, 250px); gap: 6px; border-radius: 10px; margin-top: 3.8rem; }
+
+  /* ── Mini-chevaux : une bande sombre, sans filets ── */
+  .animaux { background: linear-gradient(180deg, rgba(37,37,24,0) 0, rgba(37,37,24,0.85) 7rem, rgba(37,37,24,0.85) calc(100% - 7rem), rgba(37,37,24,0) 100%); border: 0; }
+  .animaux-img img { height: 500px; }
+
+  /* ═══ LOCALISATION : l'itinéraire tracé (signature) ═══ */
+  .dist-list { position: relative; padding-left: 52px; gap: 0.6rem; }
+  .dist-route { position: absolute; left: 0; top: 0; bottom: 0; width: 36px; pointer-events: none; --fx-rt-epaisseur: 2.5; }
+  .dist-item {
+    min-height: 58px; padding-top: 0; padding-bottom: 0;
+    background: transparent; border: 0; border-bottom: 1px dashed rgba(240,232,216,0.16); border-radius: 0;
+  }
+  /* v2 : survols du site publié rétablis */
+  .dist-time { font-size: 1.2rem; }
+  .loc-activities-label {
+    font-family: 'Playfair Display', 'Playfair repli', serif; font-style: italic; font-weight: 500;
+    font-size: 1.08rem; letter-spacing: 0; text-transform: none; color: var(--gold-light);
+  }
+  .loc-activities-label::before { display: none; }
+
+  /* ── Contact et pied de page : la nuit tombée ── */
+  footer { background: transparent; }
+  .footer-col h4 { text-transform: none; letter-spacing: 0; font-size: 0.85rem; }
+
+  @media (max-width: 1024px) {
+    .dom-stack > picture:first-child img { width: 100%; height: 320px; display: block; }
+    .dom-stack > picture:last-child img { display: none; }
+    .hero-stats { grid-template-columns: repeat(4, minmax(0, 1fr)); }
+  }
+  @media (max-width: 768px) {
+    section, .video-section { padding: 5rem 0; }
+    #domaine, #localisation, #contact { padding: 5.8rem 0 5rem; }
+    .hero { padding-top: 3.5rem; }
+    .hero-content { padding: 0 5.5vw 2.2rem; }
+    .hero-overlay { background: linear-gradient(180deg, rgba(15,13,9,0.62) 0%, rgba(15,13,9,0.5) 40%, rgba(19,19,14,0.86) 72%, rgba(19,19,14,0.98) 100%); }
+    .hero h1 { font-size: clamp(2.6rem, 12.5vw, 3.6rem); margin-bottom: 1rem; }
+    .hero h1 em { font-size: 0.52em; text-wrap: balance; }
+    .hero-stat::before { display: none; }
+    .hero .lead { font-size: 1rem; line-height: 1.65; }
+    .hero-actions { margin-top: 1.5rem; }
+    .hero-stats { grid-template-columns: repeat(2, minmax(0, 1fr)); row-gap: 1.6rem; margin-top: 2.2rem; }
+    .hero-stats .horizon { width: 100%; }
+    .gite-img-wrap { height: 280px; }
+    .animaux-img img { height: 380px; }
+    .dist-list { padding-left: 46px; }
+    #galerie .container, #galerie .center { padding: 0 4vw; }
+  }
+  @media (prefers-reduced-motion: reduce) {
+    .hero-stats .horizon { animation: none !important; transform: none; }
+  }
+  @media print { .fx-intertitre-revele, .fx-titre-mot-a-mot, .fx-titre-mot-a-mot em { color: #000 !important; -webkit-text-fill-color: #000 !important; background: none !important; } .fx-heure-doree { display: none; } }
+  /* Points des carrousels : cibles de 22 px espacées d'au moins 24 px (WCAG 2.5.8) */
+  .car-dots { gap: 4px; }
+
+  /* ═══ v2 (06/12) : ScrollCraft et photos animées ═══ */
+  /* Moment épinglé : la section vidéo devient une scène de la hauteur de l'écran */
+  .video-section[data-sc-act] { padding: 0; }
+  .video-section .sc-stage {
+    position: sticky; top: 0; height: 100vh; height: 100svh; overflow: clip;
+    display: flex; flex-direction: column; justify-content: center; gap: 1.6rem;
+    padding-top: 79px; padding-bottom: 1.5rem;
+  }
+  .video-section .center { margin-bottom: 0; }
+  .video-section .video-wrapper {
+    width: min(100%, calc((100svh - 79px - 15rem) * 16 / 9)); margin-inline: auto;
+    scale: calc(0.8 + 0.2 * min(1, var(--sc-p, 1) * 1.6));
+  }
+  /* Photos qui dérivent : un peu agrandies pour que le cadre ne montre jamais de vide */
+  .animaux-img img[data-sc-parallax] { scale: 1.16; transition: scale 0.7s cubic-bezier(0.22, 1, 0.36, 1); }
+  .animaux-img:hover img[data-sc-parallax] { scale: 1.21; }
+  .dom-stack img[data-sc-parallax] { transition: box-shadow 0.5s ease; }
+  /* Galerie : volet alterné + dézoom, seulement une fois le moteur prêt (sans JS tout est visible).
+     Le volet est sur la photo, pas sur la case : une case entièrement masquée n'est jamais « visible » pour l'observateur. */
+  .sc-ready .g-item[data-sc-in] img { clip-path: inset(100% 0 0 0); scale: 1.28; transition: clip-path 1.1s cubic-bezier(0.22, 1, 0.36, 1), scale 1.6s cubic-bezier(0.22, 1, 0.36, 1), transform 0.6s cubic-bezier(0.22, 1, 0.36, 1); }
+  .sc-ready .g-item[data-sc-in]:nth-child(even) img { clip-path: inset(0 100% 0 0); }
+  .sc-ready .g-item[data-sc-in]:nth-child(3n+2) img { transition-delay: 0.12s, 0.12s, 0s; }
+  .sc-ready .g-item[data-sc-in]:nth-child(3n) img { transition-delay: 0.24s, 0.24s, 0s; }
+  .sc-ready .g-item[data-sc-in].sc-in img { clip-path: inset(0 0 0 0); scale: 1; }
+  @media (prefers-reduced-motion: reduce) {
+    .video-section .video-wrapper { clip-path: none !important; scale: none; }
+    .sc-ready .g-item[data-sc-in] img, .sc-ready .g-item[data-sc-in]:nth-child(even) img { clip-path: none; scale: none; transition: none; }
+  }
+  /* v2b (06/12) : la photo du héros bouge VRAIMENT.
+     1) Ken Burns franc (construire.py : 1,2 sur 16 s, centré sur le soleil, sans glissement : le halo reste sur le soleil).
+     2) Plongée au défilement : photo et lumière zooment ensemble vers le soleil (74,6 % 31 % du bloc = 72 % 33 % de l'image, qui déborde de 6 %). */
+  .hero .hero-bg.fx-ken-burns, .hero .fx-heure-doree {
+    transform-origin: 74.6% 31%;
+    scale: calc(1 + max(0, var(--sc-p, 0.5) - 0.5) * 0.8);
+  }
+  @media (prefers-reduced-motion: reduce) { .hero .hero-bg.fx-ken-burns, .hero .fx-heure-doree { scale: none; } }
+
 </style>
+
 </head>
 <body>
 
@@ -708,7 +1026,7 @@
 <header class="nav-wrap">
   <nav aria-label="Navigation principale">
     <a href="#home" class="nav-logo">
-      <img src="images/logo-arche-negadis.png" alt="Logo L'Arche du Négadis, gîte rural à Paulhan" width="46" height="46">
+      <picture style="display:contents"><source type="image/avif" srcset="images/opt/logo-arche-negadis-96.avif 96w, images/opt/logo-arche-negadis-192.avif 192w" sizes="46px"><source type="image/webp" srcset="images/opt/logo-arche-negadis-96.webp 96w, images/opt/logo-arche-negadis-192.webp 192w" sizes="46px"><img sizes="46px" src="images/logo-arche-negadis.png" alt="Logo L'Arche du Négadis, gîte rural à Paulhan" width="46" height="46"></picture>
       <div class="nav-logo-text">L'Arche du Négadis<span>Gîte Rural · Paulhan 34230</span></div>
     </a>
     <ul class="nav-links" id="navLinks">
@@ -727,26 +1045,27 @@
 <main id="main">
 
 <!-- ═══ HERO — entrée cinématique ═══ -->
-<section class="hero" id="home">
-  <div class="hero-bg">
-    <img src="images/gite-location-arche-du-negadis-paulhan-herault-34-coucher-soleil-t2.jpg" alt="Coucher de soleil sur les vignes depuis le gîte rural L'Arche du Négadis à Paulhan, Hérault" width="1600" height="1000" loading="eager">
+<section class="hero" id="home" data-sc-act="flow">
+  <div data-sc-parallax="1.3" class="hero-bg fx-ken-burns" data-fx="ken-burns" data-fx-origine="72% 33%" data-fx-duree="16" data-fx-zoom="1.2" data-fx-dx="0" data-fx-dy="0" data-fx-grain="false" data-fx-vignette="false">
+    <picture style="display:contents"><source type="image/avif" srcset="images/opt/g-coucher-soleil-t2-640.avif 640w, images/opt/g-coucher-soleil-t2-960.avif 960w, images/opt/g-coucher-soleil-t2-1280.avif 1280w, images/opt/g-coucher-soleil-t2-1600.avif 1600w" sizes="112vw"><source type="image/webp" srcset="images/opt/g-coucher-soleil-t2-640.webp 640w, images/opt/g-coucher-soleil-t2-960.webp 960w, images/opt/g-coucher-soleil-t2-1280.webp 1280w, images/opt/g-coucher-soleil-t2-1600.webp 1600w" sizes="112vw"><img sizes="112vw" class="fx-kb-image" fetchpriority="high" decoding="async" src="images/gite-location-arche-du-negadis-paulhan-herault-34-coucher-soleil-t2.jpg" alt="Coucher de soleil sur les vignes depuis le gîte rural L'Arche du Négadis à Paulhan, Hérault" width="1600" height="1000" loading="eager"></picture>
   </div>
+  <div data-sc-parallax="1.3" class="fx-heure-doree" data-fx="heure-doree" data-fx-image=".fx-kb-image" data-fx-image-x="72" data-fx-image-y="33" data-fx-froid="0.7" data-fx-duree="3.2" data-fx-rayon="46" aria-hidden="true"></div>
   <div class="hero-overlay"></div>
   <div class="hero-veil" aria-hidden="true"></div>
-  <div class="hero-content">
-    <span class="eyebrow hr-item hr-d0">Paulhan · Hérault · Occitanie</span>
-    <h1>
+  <div class="hero-content" data-sc-parallax="-0.9">
+    <span class="eyebrow">Paulhan · Hérault · Occitanie</span>
+    <h1 class="fx-titre-mot-a-mot" data-fx="titre-mot-a-mot" data-fx-garder="true" data-fx-fin="reflet" data-fx-fin-sur="em" data-fx-delai="85" data-fx-depart="350">
       <span class="hm"><span class="hm-i">Gîte rural à Paulhan,</span></span>
       <span class="hm"><em class="hm-i">au cœur d'un élevage de mini-chevaux</em></span>
     </h1>
-    <p class="lead hr-item hr-d1">
+    <p class="lead">
       Deux logements meublés indépendants sur un domaine familial de 5 hectares, entre vignes et garrigue. Un séjour au calme pour les familles et les couples, à 10 minutes de Pézenas et 20 minutes du Lac du Salagou.
     </p>
-    <div class="hero-actions hr-item hr-d2">
+    <div class="hero-actions">
       <a href="#contact" class="btn btn-primary">Vérifier les disponibilités</a>
       <a href="#gites" class="btn btn-outline">Voir les logements</a>
     </div>
-    <div class="hero-stats hr-item hr-d3">
+    <div class="hero-stats"><i class="horizon" aria-hidden="true"></i>
       <div class="hero-stat"><b>2</b><span>Logements</span></div>
       <div class="hero-stat"><b>5&nbsp;ha</b><span>Domaine rural</span></div>
       <div class="hero-stat"><b>10'</b><span>de Pézenas</span></div>
@@ -768,17 +1087,17 @@
 </div>
 
 <!-- ═══ VIDÉO — présentation du domaine (réintégrée du site en prod) ═══ -->
-<section class="video-section" id="video">
-  <div class="container">
+<section class="video-section" id="video" data-sc-act="pin" data-sc-span="2.2">
+  <div class="container sc-stage" data-sc-stage>
     <div class="center reveal">
       <span class="eyebrow" style="justify-content:center;">Découvrir le domaine</span>
-      <h2>Un autre rythme existe. <em style="color:var(--gold-light);font-style:italic;">Il vous attend.</em></h2>
+      <h2 class="fx-intertitre-revele" data-fx="intertitre-revele" data-fx-bloc="true" data-fx-em="garder" data-fx-alignement="centre">Un autre rythme existe. <em style="color:var(--gold-light);font-style:italic;">Il vous attend.</em></h2>
       <p class="lead">5 hectares de nature, mini-chevaux américains, calme absolu — en 1 minute d'images.</p>
     </div>
-    <div class="video-wrapper reveal-scale" id="videoWrapper" role="button" tabindex="0" aria-label="Lancer la vidéo de présentation du domaine">
-      <img id="videoThumb" src="images/gite-location-arche-du-negadis-paulhan-herault-34-coucher-soleil-ext.jpg"
+    <div class="video-wrapper" id="videoWrapper" data-sc-reveal="iris" data-sc-reveal-at="-0.3 0.62" role="button" tabindex="0" aria-label="Lancer la vidéo de présentation du domaine">
+      <picture style="display:contents"><source type="image/avif" srcset="images/opt/g-coucher-soleil-ext-480.avif 480w, images/opt/g-coucher-soleil-ext-800.avif 800w, images/opt/g-coucher-soleil-ext-1200.avif 1200w" sizes="(max-width: 1000px) 90vw, 960px"><source type="image/webp" srcset="images/opt/g-coucher-soleil-ext-480.webp 480w, images/opt/g-coucher-soleil-ext-800.webp 800w, images/opt/g-coucher-soleil-ext-1200.webp 1200w" sizes="(max-width: 1000px) 90vw, 960px"><img sizes="(max-width: 1000px) 90vw, 960px" decoding="async" id="videoThumb" src="images/gite-location-arche-du-negadis-paulhan-herault-34-coucher-soleil-ext.jpg"
            alt="Aperçu de la vidéo de présentation du domaine L'Arche du Négadis au coucher du soleil"
-           width="900" height="506" loading="lazy">
+           width="900" height="506" loading="lazy"></picture>
       <div class="video-play" id="videoPlay">
         <div class="video-play-btn">
           <svg viewBox="0 0 24 24" aria-hidden="true"><polygon points="5,3 19,12 5,21"/></svg>
@@ -794,7 +1113,7 @@
   <div class="container">
     <div class="center reveal">
       <span class="eyebrow" style="justify-content:center;">Locations meublées à Paulhan</span>
-      <h2>Un logement pour chaque séjour</h2>
+      <h2 class="fx-intertitre-revele" data-fx="intertitre-revele" data-fx-bloc="true" data-fx-em="garder" data-fx-alignement="centre">Un logement pour chaque séjour</h2>
       <p class="lead">
         <strong style="color:var(--cream);">En résumé :</strong> deux hébergements meublés et indépendants sont disponibles à la semaine — l'appartement T2 (49 m², jusqu'à 4 personnes) et la maisonnette (30 m², 2 à 3 personnes) — tous deux climatisés, avec extérieur privatif et accès à l'élevage.
       </p>
@@ -805,11 +1124,11 @@
       <article class="gite-card reveal" itemscope itemtype="https://schema.org/Apartment">
         <div class="gite-img-wrap" id="carousel1">
           <span class="gite-tag">Coup de cœur familles</span>
-          <img src="images/gite-location-arche-du-negadis-paulhan-herault-34-sejour-01.webp" alt="Cuisine ouverte et séjour lumineux de l'appartement T2, gîte L'Arche du Négadis à Paulhan" width="600" height="400" loading="lazy" class="active" itemprop="image">
-          <img src="images/gite-location-arche-du-negadis-paulhan-herault-34-sejour-02.webp" alt="Séjour de l'appartement T2 avec vue sur les vignes" width="600" height="400" loading="lazy">
-          <img src="images/gite-location-arche-du-negadis-paulhan-herault-34-sejour-03.webp" alt="Cuisine équipée de l'appartement T2 avec lave-linge et vue vignes" width="600" height="400" loading="lazy">
-          <img src="images/gite-location-arche-du-negadis-paulhan-herault-34-terrasse-01.webp" alt="Jardin privatisé de l'appartement T2 avec salon de jardin et barbecue" width="600" height="400" loading="lazy">
-          <img src="images/gite-location-arche-du-negadis-paulhan-herault-34-coucher-soleil-ext.jpg" alt="Coucher de soleil sur le jardin privatisé de l'appartement T2" width="600" height="400" loading="lazy">
+          <picture style="display:contents"><source type="image/avif" srcset="images/opt/g-sejour-01-480.avif 480w, images/opt/g-sejour-01-800.avif 800w, images/opt/g-sejour-01-1200.avif 1200w" sizes="(max-width: 1024px) 90vw, 560px"><source type="image/webp" srcset="images/opt/g-sejour-01-480.webp 480w, images/opt/g-sejour-01-800.webp 800w, images/opt/g-sejour-01-1200.webp 1200w" sizes="(max-width: 1024px) 90vw, 560px"><img sizes="(max-width: 1024px) 90vw, 560px" decoding="async" src="images/gite-location-arche-du-negadis-paulhan-herault-34-sejour-01.webp" alt="Cuisine ouverte et séjour lumineux de l'appartement T2, gîte L'Arche du Négadis à Paulhan" width="600" height="400" loading="lazy" class="active" itemprop="image"></picture>
+          <picture style="display:contents"><source type="image/avif" srcset="images/opt/g-sejour-02-480.avif 480w, images/opt/g-sejour-02-800.avif 800w, images/opt/g-sejour-02-1200.avif 1200w" sizes="(max-width: 1024px) 90vw, 560px"><source type="image/webp" srcset="images/opt/g-sejour-02-480.webp 480w, images/opt/g-sejour-02-800.webp 800w, images/opt/g-sejour-02-1200.webp 1200w" sizes="(max-width: 1024px) 90vw, 560px"><img sizes="(max-width: 1024px) 90vw, 560px" decoding="async" src="images/gite-location-arche-du-negadis-paulhan-herault-34-sejour-02.webp" alt="Séjour de l'appartement T2 avec vue sur les vignes" width="600" height="400" loading="lazy"></picture>
+          <picture style="display:contents"><source type="image/avif" srcset="images/opt/g-sejour-03-480.avif 480w, images/opt/g-sejour-03-800.avif 800w, images/opt/g-sejour-03-1200.avif 1200w" sizes="(max-width: 1024px) 90vw, 560px"><source type="image/webp" srcset="images/opt/g-sejour-03-480.webp 480w, images/opt/g-sejour-03-800.webp 800w, images/opt/g-sejour-03-1200.webp 1200w" sizes="(max-width: 1024px) 90vw, 560px"><img sizes="(max-width: 1024px) 90vw, 560px" decoding="async" src="images/gite-location-arche-du-negadis-paulhan-herault-34-sejour-03.webp" alt="Cuisine équipée de l'appartement T2 avec lave-linge et vue vignes" width="600" height="400" loading="lazy"></picture>
+          <picture style="display:contents"><source type="image/avif" srcset="images/opt/g-terrasse-01-480.avif 480w, images/opt/g-terrasse-01-800.avif 800w, images/opt/g-terrasse-01-1200.avif 1200w" sizes="(max-width: 1024px) 90vw, 560px"><source type="image/webp" srcset="images/opt/g-terrasse-01-480.webp 480w, images/opt/g-terrasse-01-800.webp 800w, images/opt/g-terrasse-01-1200.webp 1200w" sizes="(max-width: 1024px) 90vw, 560px"><img sizes="(max-width: 1024px) 90vw, 560px" decoding="async" src="images/gite-location-arche-du-negadis-paulhan-herault-34-terrasse-01.webp" alt="Jardin privatisé de l'appartement T2 avec salon de jardin et barbecue" width="600" height="400" loading="lazy"></picture>
+          <picture style="display:contents"><source type="image/avif" srcset="images/opt/g-coucher-soleil-ext-480.avif 480w, images/opt/g-coucher-soleil-ext-800.avif 800w, images/opt/g-coucher-soleil-ext-1200.avif 1200w" sizes="(max-width: 1024px) 90vw, 560px"><source type="image/webp" srcset="images/opt/g-coucher-soleil-ext-480.webp 480w, images/opt/g-coucher-soleil-ext-800.webp 800w, images/opt/g-coucher-soleil-ext-1200.webp 1200w" sizes="(max-width: 1024px) 90vw, 560px"><img sizes="(max-width: 1024px) 90vw, 560px" decoding="async" src="images/gite-location-arche-du-negadis-paulhan-herault-34-coucher-soleil-ext.jpg" alt="Coucher de soleil sur le jardin privatisé de l'appartement T2" width="600" height="400" loading="lazy"></picture>
           <button class="car-btn car-prev" type="button" aria-label="Photo précédente de l'appartement T2">‹</button>
           <button class="car-btn car-next" type="button" aria-label="Photo suivante de l'appartement T2">›</button>
           <div class="car-dots"></div>
@@ -839,11 +1158,11 @@
       <article class="gite-card reveal reveal-d1" itemscope itemtype="https://schema.org/Accommodation">
         <div class="gite-img-wrap" id="carousel2">
           <span class="gite-tag">Vue mini-chevaux</span>
-          <img src="images/gite-location-arche-du-negadis-paulhan-herault-34-interieur-01.webp" alt="Chambre de la maisonnette avec vue sur les mini-chevaux, gîte L'Arche du Négadis à Paulhan" width="600" height="400" loading="lazy" class="active" itemprop="image">
-          <img src="images/gite-location-arche-du-negadis-paulhan-herault-34-exterieur-04.webp" alt="Salon cosy et cuisine équipée de la maisonnette" width="600" height="400" loading="lazy">
-          <img src="images/gite-location-arche-du-negadis-paulhan-herault-34-domaine-paddock.webp" alt="Vue sur le paddock et les mini-chevaux depuis la maisonnette" width="600" height="400" loading="lazy">
-          <img src="images/gite-location-arche-du-negadis-paulhan-herault-34-exterieur-02.webp" alt="Extérieur de la maisonnette au sein du domaine" width="600" height="400" loading="lazy">
-          <img src="images/gite-location-arche-du-negadis-paulhan-herault-34-exterieur-01.webp" alt="Vue extérieure de la maisonnette, gîte rural à Paulhan" width="600" height="400" loading="lazy">
+          <picture style="display:contents"><source type="image/avif" srcset="images/opt/g-interieur-01-480.avif 480w, images/opt/g-interieur-01-800.avif 800w, images/opt/g-interieur-01-900.avif 900w" sizes="(max-width: 1024px) 90vw, 560px"><source type="image/webp" srcset="images/opt/g-interieur-01-480.webp 480w, images/opt/g-interieur-01-800.webp 800w, images/opt/g-interieur-01-900.webp 900w" sizes="(max-width: 1024px) 90vw, 560px"><img sizes="(max-width: 1024px) 90vw, 560px" decoding="async" src="images/gite-location-arche-du-negadis-paulhan-herault-34-interieur-01.webp" alt="Chambre de la maisonnette avec vue sur les mini-chevaux, gîte L'Arche du Négadis à Paulhan" width="600" height="400" loading="lazy" class="active" itemprop="image"></picture>
+          <picture style="display:contents"><source type="image/avif" srcset="images/opt/g-exterieur-04-480.avif 480w, images/opt/g-exterieur-04-800.avif 800w, images/opt/g-exterieur-04-1200.avif 1200w" sizes="(max-width: 1024px) 90vw, 560px"><source type="image/webp" srcset="images/opt/g-exterieur-04-480.webp 480w, images/opt/g-exterieur-04-800.webp 800w, images/opt/g-exterieur-04-1200.webp 1200w" sizes="(max-width: 1024px) 90vw, 560px"><img sizes="(max-width: 1024px) 90vw, 560px" decoding="async" src="images/gite-location-arche-du-negadis-paulhan-herault-34-exterieur-04.webp" alt="Salon cosy et cuisine équipée de la maisonnette" width="600" height="400" loading="lazy"></picture>
+          <picture style="display:contents"><source type="image/avif" srcset="images/opt/g-domaine-paddock-480.avif 480w, images/opt/g-domaine-paddock-800.avif 800w, images/opt/g-domaine-paddock-1200.avif 1200w" sizes="(max-width: 1024px) 90vw, 560px"><source type="image/webp" srcset="images/opt/g-domaine-paddock-480.webp 480w, images/opt/g-domaine-paddock-800.webp 800w, images/opt/g-domaine-paddock-1200.webp 1200w" sizes="(max-width: 1024px) 90vw, 560px"><img sizes="(max-width: 1024px) 90vw, 560px" decoding="async" src="images/gite-location-arche-du-negadis-paulhan-herault-34-domaine-paddock.webp" alt="Vue sur le paddock et les mini-chevaux depuis la maisonnette" width="600" height="400" loading="lazy"></picture>
+          <picture style="display:contents"><source type="image/avif" srcset="images/opt/g-exterieur-02-480.avif 480w, images/opt/g-exterieur-02-800.avif 800w, images/opt/g-exterieur-02-900.avif 900w" sizes="(max-width: 1024px) 90vw, 560px"><source type="image/webp" srcset="images/opt/g-exterieur-02-480.webp 480w, images/opt/g-exterieur-02-800.webp 800w, images/opt/g-exterieur-02-900.webp 900w" sizes="(max-width: 1024px) 90vw, 560px"><img sizes="(max-width: 1024px) 90vw, 560px" decoding="async" src="images/gite-location-arche-du-negadis-paulhan-herault-34-exterieur-02.webp" alt="Extérieur de la maisonnette au sein du domaine" width="600" height="400" loading="lazy"></picture>
+          <picture style="display:contents"><source type="image/avif" srcset="images/opt/g-exterieur-01-480.avif 480w, images/opt/g-exterieur-01-800.avif 800w, images/opt/g-exterieur-01-900.avif 900w" sizes="(max-width: 1024px) 90vw, 560px"><source type="image/webp" srcset="images/opt/g-exterieur-01-480.webp 480w, images/opt/g-exterieur-01-800.webp 800w, images/opt/g-exterieur-01-900.webp 900w" sizes="(max-width: 1024px) 90vw, 560px"><img sizes="(max-width: 1024px) 90vw, 560px" decoding="async" src="images/gite-location-arche-du-negadis-paulhan-herault-34-exterieur-01.webp" alt="Vue extérieure de la maisonnette, gîte rural à Paulhan" width="600" height="400" loading="lazy"></picture>
           <button class="car-btn car-prev" type="button" aria-label="Photo précédente de la maisonnette">‹</button>
           <button class="car-btn car-next" type="button" aria-label="Photo suivante de la maisonnette">›</button>
           <div class="car-dots"></div>
@@ -873,15 +1192,15 @@
 </section>
 
 <!-- ═══ DOMAINE ═══ -->
-<section id="domaine">
+<section id="domaine" data-sc-act="flow">
   <div class="container domaine-grid">
     <div class="dom-stack reveal">
-      <img src="images/gite-location-arche-du-negadis-paulhan-herault-34-domaine-paddock.webp" alt="Paddock et prairies du domaine rural L'Arche du Négadis à Paulhan, Hérault" width="700" height="500" loading="lazy">
-      <img src="images/gite-location-arche-du-negadis-paulhan-herault-34-terrasse-01.webp" alt="Terrasse du gîte avec vue sur les vignes du Languedoc" width="500" height="350" loading="lazy">
+      <picture style="display:contents"><source type="image/avif" srcset="images/opt/g-domaine-paddock-480.avif 480w, images/opt/g-domaine-paddock-800.avif 800w, images/opt/g-domaine-paddock-1200.avif 1200w" sizes="(max-width: 1024px) 90vw, 420px"><source type="image/webp" srcset="images/opt/g-domaine-paddock-480.webp 480w, images/opt/g-domaine-paddock-800.webp 800w, images/opt/g-domaine-paddock-1200.webp 1200w" sizes="(max-width: 1024px) 90vw, 420px"><img sizes="(max-width: 1024px) 90vw, 420px" decoding="async" data-sc-parallax="0.9" src="images/gite-location-arche-du-negadis-paulhan-herault-34-domaine-paddock.webp" alt="Paddock et prairies du domaine rural L'Arche du Négadis à Paulhan, Hérault" width="700" height="500" loading="lazy"></picture>
+      <picture style="display:contents"><source type="image/avif" srcset="images/opt/g-terrasse-01-480.avif 480w, images/opt/g-terrasse-01-800.avif 800w, images/opt/g-terrasse-01-1200.avif 1200w" sizes="(max-width: 1024px) 90vw, 420px"><source type="image/webp" srcset="images/opt/g-terrasse-01-480.webp 480w, images/opt/g-terrasse-01-800.webp 800w, images/opt/g-terrasse-01-1200.webp 1200w" sizes="(max-width: 1024px) 90vw, 420px"><img sizes="(max-width: 1024px) 90vw, 420px" decoding="async" data-sc-parallax="-0.9" src="images/gite-location-arche-du-negadis-paulhan-herault-34-terrasse-01.webp" alt="Terrasse du gîte avec vue sur les vignes du Languedoc" width="500" height="350" loading="lazy"></picture>
     </div>
     <div class="reveal reveal-d1">
       <span class="eyebrow">Le domaine rural</span>
-      <h2>Un hébergement à la campagne, au calme</h2>
+      <h2 class="fx-intertitre-revele" data-fx="intertitre-revele" data-fx-bloc="true" data-fx-em="garder">Un hébergement à la campagne, au calme</h2>
       <p class="lead">
         <strong style="color:var(--cream);">En résumé :</strong> L'Arche du Négadis est un domaine rural familial de 5 hectares à Paulhan, entre vignes et garrigue, où Sarah et Olivier élèvent des mini-chevaux américains. Un cadre naturel et préservé, à quelques minutes de Pézenas et du Lac du Salagou.
       </p>
@@ -924,19 +1243,19 @@
   <div class="container">
     <div class="center reveal">
       <span class="eyebrow" style="justify-content:center;">Galerie</span>
-      <h2>Un aperçu du séjour</h2>
+      <h2 class="fx-intertitre-revele" data-fx="intertitre-revele" data-fx-bloc="true" data-fx-em="garder" data-fx-alignement="centre">Un aperçu du séjour</h2>
     </div>
-    <div class="gallery-grid reveal-scale">
-      <button class="g-item tall" onclick="openLb(0)" aria-label="Agrandir la photo 1"><img src="images/gite-location-arche-du-negadis-paulhan-herault-34-sejour-01.webp" alt="Appartement T2 — cuisine ouverte avec vue sur les vignes" width="400" height="380" loading="lazy"></button>
-      <button class="g-item" onclick="openLb(1)" aria-label="Agrandir la photo 2"><img src="images/gite-location-arche-du-negadis-paulhan-herault-34-sejour-02.webp" alt="Appartement T2 — séjour lumineux" width="400" height="190" loading="lazy"></button>
-      <button class="g-item" onclick="openLb(2)" aria-label="Agrandir la photo 3"><img src="images/gite-location-arche-du-negadis-paulhan-herault-34-sejour-03.webp" alt="Appartement T2 — cuisine équipée" width="400" height="190" loading="lazy"></button>
-      <button class="g-item" onclick="openLb(3)" aria-label="Agrandir la photo 4"><img src="images/gite-location-arche-du-negadis-paulhan-herault-34-interieur-01.webp" alt="Maisonnette — chambre avec vue mini-chevaux" width="400" height="190" loading="lazy"></button>
-      <button class="g-item wide" onclick="openLb(4)" aria-label="Agrandir la photo 5"><img src="images/gite-location-arche-du-negadis-paulhan-herault-34-terrasse-01.webp" alt="Terrasse et jardin privatif avec barbecue" width="820" height="190" loading="lazy"></button>
-      <button class="g-item" onclick="openLb(5)" aria-label="Agrandir la photo 6"><img src="images/gite-location-arche-du-negadis-paulhan-herault-34-domaine-paddock.webp" alt="Paddock du domaine et mini-chevaux" width="400" height="190" loading="lazy"></button>
-      <button class="g-item tall" onclick="openLb(6)" aria-label="Agrandir la photo 7"><img src="images/gite-location-arche-du-negadis-paulhan-herault-34-interieur-05.webp" alt="Maisonnette — terrasse avec vue sur les mini-chevaux" width="400" height="380" loading="lazy"></button>
-      <button class="g-item" onclick="openLb(7)" aria-label="Agrandir la photo 8"><img src="images/gite-location-arche-du-negadis-paulhan-herault-34-exterieur-04.webp" alt="Maisonnette — salon cosy et cuisine équipée" width="400" height="190" loading="lazy"></button>
-      <button class="g-item wide" onclick="openLb(8)" aria-label="Agrandir la photo 9"><img src="images/gite-location-arche-du-negadis-paulhan-herault-34-exterieur-03.webp" alt="Vue extérieure du domaine L'Arche du Négadis" width="820" height="190" loading="lazy"></button>
-      <button class="g-item" onclick="openLb(9)" aria-label="Agrandir la photo 10"><img src="images/gite-location-arche-du-negadis-paulhan-herault-34-domaine-ext.jpg" alt="Domaine L'Arche du Négadis vu de l'extérieur" width="400" height="190" loading="lazy"></button>
+    <div class="gallery-grid">
+      <button data-sc-in class="g-item tall" onclick="openLb(0)" aria-label="Agrandir la photo 1"><picture style="display:contents"><source type="image/avif" srcset="images/opt/g-sejour-01-480.avif 480w, images/opt/g-sejour-01-800.avif 800w, images/opt/g-sejour-01-1200.avif 1200w" sizes="(max-width: 640px) 50vw, (max-width: 1024px) 50vw, 340px"><source type="image/webp" srcset="images/opt/g-sejour-01-480.webp 480w, images/opt/g-sejour-01-800.webp 800w, images/opt/g-sejour-01-1200.webp 1200w" sizes="(max-width: 640px) 50vw, (max-width: 1024px) 50vw, 340px"><img sizes="(max-width: 640px) 50vw, (max-width: 1024px) 50vw, 340px" decoding="async" src="images/gite-location-arche-du-negadis-paulhan-herault-34-sejour-01.webp" alt="Appartement T2 — cuisine ouverte avec vue sur les vignes" width="400" height="380" loading="lazy"></picture></button>
+      <button data-sc-in class="g-item" onclick="openLb(1)" aria-label="Agrandir la photo 2"><picture style="display:contents"><source type="image/avif" srcset="images/opt/g-sejour-02-480.avif 480w, images/opt/g-sejour-02-800.avif 800w, images/opt/g-sejour-02-1200.avif 1200w" sizes="(max-width: 640px) 50vw, (max-width: 1024px) 50vw, 340px"><source type="image/webp" srcset="images/opt/g-sejour-02-480.webp 480w, images/opt/g-sejour-02-800.webp 800w, images/opt/g-sejour-02-1200.webp 1200w" sizes="(max-width: 640px) 50vw, (max-width: 1024px) 50vw, 340px"><img sizes="(max-width: 640px) 50vw, (max-width: 1024px) 50vw, 340px" decoding="async" src="images/gite-location-arche-du-negadis-paulhan-herault-34-sejour-02.webp" alt="Appartement T2 — séjour lumineux" width="400" height="190" loading="lazy"></picture></button>
+      <button data-sc-in class="g-item" onclick="openLb(2)" aria-label="Agrandir la photo 3"><picture style="display:contents"><source type="image/avif" srcset="images/opt/g-sejour-03-480.avif 480w, images/opt/g-sejour-03-800.avif 800w, images/opt/g-sejour-03-1200.avif 1200w" sizes="(max-width: 640px) 50vw, (max-width: 1024px) 50vw, 340px"><source type="image/webp" srcset="images/opt/g-sejour-03-480.webp 480w, images/opt/g-sejour-03-800.webp 800w, images/opt/g-sejour-03-1200.webp 1200w" sizes="(max-width: 640px) 50vw, (max-width: 1024px) 50vw, 340px"><img sizes="(max-width: 640px) 50vw, (max-width: 1024px) 50vw, 340px" decoding="async" src="images/gite-location-arche-du-negadis-paulhan-herault-34-sejour-03.webp" alt="Appartement T2 — cuisine équipée" width="400" height="190" loading="lazy"></picture></button>
+      <button data-sc-in class="g-item" onclick="openLb(3)" aria-label="Agrandir la photo 4"><picture style="display:contents"><source type="image/avif" srcset="images/opt/g-interieur-01-480.avif 480w, images/opt/g-interieur-01-800.avif 800w, images/opt/g-interieur-01-900.avif 900w" sizes="(max-width: 640px) 50vw, (max-width: 1024px) 50vw, 340px"><source type="image/webp" srcset="images/opt/g-interieur-01-480.webp 480w, images/opt/g-interieur-01-800.webp 800w, images/opt/g-interieur-01-900.webp 900w" sizes="(max-width: 640px) 50vw, (max-width: 1024px) 50vw, 340px"><img sizes="(max-width: 640px) 50vw, (max-width: 1024px) 50vw, 340px" decoding="async" src="images/gite-location-arche-du-negadis-paulhan-herault-34-interieur-01.webp" alt="Maisonnette — chambre avec vue mini-chevaux" width="400" height="190" loading="lazy"></picture></button>
+      <button data-sc-in class="g-item wide" onclick="openLb(4)" aria-label="Agrandir la photo 5"><picture style="display:contents"><source type="image/avif" srcset="images/opt/g-terrasse-01-480.avif 480w, images/opt/g-terrasse-01-800.avif 800w, images/opt/g-terrasse-01-1200.avif 1200w" sizes="(max-width: 640px) 100vw, (max-width: 1024px) 50vw, 680px"><source type="image/webp" srcset="images/opt/g-terrasse-01-480.webp 480w, images/opt/g-terrasse-01-800.webp 800w, images/opt/g-terrasse-01-1200.webp 1200w" sizes="(max-width: 640px) 100vw, (max-width: 1024px) 50vw, 680px"><img sizes="(max-width: 640px) 100vw, (max-width: 1024px) 50vw, 680px" decoding="async" src="images/gite-location-arche-du-negadis-paulhan-herault-34-terrasse-01.webp" alt="Terrasse et jardin privatif avec barbecue" width="820" height="190" loading="lazy"></picture></button>
+      <button data-sc-in class="g-item" onclick="openLb(5)" aria-label="Agrandir la photo 6"><picture style="display:contents"><source type="image/avif" srcset="images/opt/g-domaine-paddock-480.avif 480w, images/opt/g-domaine-paddock-800.avif 800w, images/opt/g-domaine-paddock-1200.avif 1200w" sizes="(max-width: 640px) 50vw, (max-width: 1024px) 50vw, 340px"><source type="image/webp" srcset="images/opt/g-domaine-paddock-480.webp 480w, images/opt/g-domaine-paddock-800.webp 800w, images/opt/g-domaine-paddock-1200.webp 1200w" sizes="(max-width: 640px) 50vw, (max-width: 1024px) 50vw, 340px"><img sizes="(max-width: 640px) 50vw, (max-width: 1024px) 50vw, 340px" decoding="async" src="images/gite-location-arche-du-negadis-paulhan-herault-34-domaine-paddock.webp" alt="Paddock du domaine et mini-chevaux" width="400" height="190" loading="lazy"></picture></button>
+      <button data-sc-in class="g-item tall" onclick="openLb(6)" aria-label="Agrandir la photo 7"><picture style="display:contents"><source type="image/avif" srcset="images/opt/g-interieur-05-480.avif 480w, images/opt/g-interieur-05-800.avif 800w, images/opt/g-interieur-05-1200.avif 1200w" sizes="(max-width: 640px) 50vw, (max-width: 1024px) 50vw, 340px"><source type="image/webp" srcset="images/opt/g-interieur-05-480.webp 480w, images/opt/g-interieur-05-800.webp 800w, images/opt/g-interieur-05-1200.webp 1200w" sizes="(max-width: 640px) 50vw, (max-width: 1024px) 50vw, 340px"><img sizes="(max-width: 640px) 50vw, (max-width: 1024px) 50vw, 340px" decoding="async" src="images/gite-location-arche-du-negadis-paulhan-herault-34-interieur-05.webp" alt="Maisonnette — terrasse avec vue sur les mini-chevaux" width="400" height="380" loading="lazy"></picture></button>
+      <button data-sc-in class="g-item" onclick="openLb(7)" aria-label="Agrandir la photo 8"><picture style="display:contents"><source type="image/avif" srcset="images/opt/g-exterieur-04-480.avif 480w, images/opt/g-exterieur-04-800.avif 800w, images/opt/g-exterieur-04-1200.avif 1200w" sizes="(max-width: 640px) 50vw, (max-width: 1024px) 50vw, 340px"><source type="image/webp" srcset="images/opt/g-exterieur-04-480.webp 480w, images/opt/g-exterieur-04-800.webp 800w, images/opt/g-exterieur-04-1200.webp 1200w" sizes="(max-width: 640px) 50vw, (max-width: 1024px) 50vw, 340px"><img sizes="(max-width: 640px) 50vw, (max-width: 1024px) 50vw, 340px" decoding="async" src="images/gite-location-arche-du-negadis-paulhan-herault-34-exterieur-04.webp" alt="Maisonnette — salon cosy et cuisine équipée" width="400" height="190" loading="lazy"></picture></button>
+      <button data-sc-in class="g-item wide" onclick="openLb(8)" aria-label="Agrandir la photo 9"><picture style="display:contents"><source type="image/avif" srcset="images/opt/g-exterieur-03-480.avif 480w, images/opt/g-exterieur-03-800.avif 800w, images/opt/g-exterieur-03-900.avif 900w" sizes="(max-width: 640px) 100vw, (max-width: 1024px) 50vw, 680px"><source type="image/webp" srcset="images/opt/g-exterieur-03-480.webp 480w, images/opt/g-exterieur-03-800.webp 800w, images/opt/g-exterieur-03-900.webp 900w" sizes="(max-width: 640px) 100vw, (max-width: 1024px) 50vw, 680px"><img sizes="(max-width: 640px) 100vw, (max-width: 1024px) 50vw, 680px" decoding="async" src="images/gite-location-arche-du-negadis-paulhan-herault-34-exterieur-03.webp" alt="Vue extérieure du domaine L'Arche du Négadis" width="820" height="190" loading="lazy"></picture></button>
+      <button data-sc-in class="g-item" onclick="openLb(9)" aria-label="Agrandir la photo 10"><picture style="display:contents"><source type="image/avif" srcset="images/opt/g-domaine-ext-480.avif 480w, images/opt/g-domaine-ext-800.avif 800w, images/opt/g-domaine-ext-1200.avif 1200w" sizes="(max-width: 640px) 50vw, (max-width: 1024px) 50vw, 340px"><source type="image/webp" srcset="images/opt/g-domaine-ext-480.webp 480w, images/opt/g-domaine-ext-800.webp 800w, images/opt/g-domaine-ext-1200.webp 1200w" sizes="(max-width: 640px) 50vw, (max-width: 1024px) 50vw, 340px"><img sizes="(max-width: 640px) 50vw, (max-width: 1024px) 50vw, 340px" decoding="async" src="images/gite-location-arche-du-negadis-paulhan-herault-34-domaine-ext.jpg" alt="Domaine L'Arche du Négadis vu de l'extérieur" width="400" height="190" loading="lazy"></picture></button>
     </div>
   </div>
 </section>
@@ -950,11 +1269,11 @@
 </div>
 
 <!-- ═══ ANIMAUX / MINI-CHEVAUX ═══ -->
-<section class="animaux" id="animaux">
+<section class="animaux" id="animaux" data-sc-act="flow">
   <div class="container animaux-grid">
     <div class="reveal">
       <span class="eyebrow">Élevage familial</span>
-      <h2>Les mini-chevaux américains du domaine</h2>
+      <h2 class="fx-intertitre-revele" data-fx="intertitre-revele" data-fx-bloc="true" data-fx-em="garder">Les mini-chevaux américains du domaine</h2>
       <p class="lead">
         <strong style="color:var(--cream);">En résumé :</strong> le domaine héberge un élevage familial de mini-chevaux américains (AMHA), sociabilisés, visibles et approchables directement depuis les logements — une expérience appréciée aussi bien des enfants que des adultes, sans qu'il soit nécessaire de savoir monter à cheval.
       </p>
@@ -966,7 +1285,7 @@
       </div>
     </div>
     <div class="animaux-img reveal-scale reveal-d1">
-      <img src="images/mini-cheval-ninadja.jpg" alt="Mini-cheval américain sociabilisé de l'élevage L'Arche du Négadis à Paulhan" width="600" height="440" loading="lazy">
+      <picture style="display:contents"><source type="image/avif" srcset="images/opt/mini-cheval-ninadja-480.avif 480w, images/opt/mini-cheval-ninadja-800.avif 800w, images/opt/mini-cheval-ninadja-1200.avif 1200w" sizes="(max-width: 1024px) 90vw, 560px"><source type="image/webp" srcset="images/opt/mini-cheval-ninadja-480.webp 480w, images/opt/mini-cheval-ninadja-800.webp 800w, images/opt/mini-cheval-ninadja-1200.webp 1200w" sizes="(max-width: 1024px) 90vw, 560px"><img sizes="(max-width: 1024px) 90vw, 560px" decoding="async" data-sc-parallax="1.1" src="images/mini-cheval-ninadja.jpg" alt="Mini-cheval américain sociabilisé de l'élevage L'Arche du Négadis à Paulhan" width="600" height="440" loading="lazy"></picture>
     </div>
   </div>
 </section>
@@ -976,13 +1295,14 @@
   <div class="container">
     <div class="center reveal">
       <span class="eyebrow" style="justify-content:center;">Localisation · Paulhan 34230</span>
-      <h2>Un gîte proche de Pézenas et du Lac du Salagou</h2>
+      <h2 class="fx-intertitre-revele" data-fx="intertitre-revele" data-fx-bloc="true" data-fx-em="garder" data-fx-alignement="centre">Un gîte proche de Pézenas et du Lac du Salagou</h2>
       <p class="lead">
         <strong style="color:var(--cream);">En résumé :</strong> le gîte est situé à Paulhan, dans l'Hérault, à 10 minutes de Pézenas et 20 minutes du Lac du Salagou, à 5 minutes de l'autoroute A75 — un point de départ central pour explorer l'arrière-pays et le littoral héraultais.
       </p>
     </div>
     <div class="loc-grid">
       <div class="dist-list reveal">
+        <div class="dist-route fx-route-tracee" data-fx="route-tracee" data-fx-relier=".dist-item" data-fx-colonne="true" data-fx-ondulation="11" data-fx-debut="0.85" data-fx-etendue="0.75" data-fx-rayon="5" aria-hidden="true"></div>
         <div class="dist-item"><span class="dist-name"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M3 21h18M5 21V7l7-4 7 4v14M9 9h1m4 0h1M9 13h1m4 0h1"/></svg>Pézenas</span><span class="dist-time">10 min</span></div>
         <div class="dist-item"><span class="dist-name"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M2 12h20M12 2a15 15 0 010 20 15 15 0 010-20z"/></svg>Lac du Salagou</span><span class="dist-time">20 min</span></div>
         <div class="dist-item"><span class="dist-name"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M3 21l6-16 4 10 3-6 5 12H3z"/></svg>Clermont-l'Hérault</span><span class="dist-time">20 min</span></div>
@@ -995,7 +1315,7 @@
         <div class="map-inner">
           <svg class="pin" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M12 21s7-6.5 7-11.5A7 7 0 105 9.5C5 14.5 12 21 12 21z"/><circle cx="12" cy="9.5" r="2.5"/></svg>
           <address>
-            <strong style="color:var(--cream);font-size:1.05rem;font-family:'Playfair Display',serif;">L'Arche du Négadis</strong><br>
+            <strong style="color:var(--cream);font-size:1.05rem;font-family:'Playfair Display','Playfair repli',serif;">L'Arche du Négadis</strong><br>
             Chemin du Négadis<br>
             34230 Paulhan, Hérault
           </address>
@@ -1009,13 +1329,13 @@
       <p class="loc-activities-label">Balades à cheval · Hérault &amp; Lac du Salagou</p>
       <div class="loc-photos">
         <div class="loc-photo-item">
-          <img src="images/balade a cheval herault paulhan 34 .jpeg" alt="Balade à cheval dans la campagne de l'Hérault près de Paulhan" width="400" height="300" loading="lazy">
+          <picture style="display:contents"><source type="image/avif" srcset="images/opt/balade-a-cheval-herault-paulhan-34-480.avif 480w, images/opt/balade-a-cheval-herault-paulhan-34-720.avif 720w" sizes="(max-width: 600px) 50vw, 380px"><source type="image/webp" srcset="images/opt/balade-a-cheval-herault-paulhan-34-480.webp 480w, images/opt/balade-a-cheval-herault-paulhan-34-720.webp 720w" sizes="(max-width: 600px) 50vw, 380px"><img sizes="(max-width: 600px) 50vw, 380px" decoding="async" src="images/balade a cheval herault paulhan 34 .jpeg" alt="Balade à cheval dans la campagne de l'Hérault près de Paulhan" width="400" height="300" loading="lazy"></picture>
         </div>
         <div class="loc-photo-item">
-          <img src="images/balade lac du salagou herault 34.jpeg" alt="Balade à cheval au bord du Lac du Salagou, Hérault" width="400" height="300" loading="lazy">
+          <picture style="display:contents"><source type="image/avif" srcset="images/opt/balade-lac-du-salagou-herault-34-480.avif 480w, images/opt/balade-lac-du-salagou-herault-34-800.avif 800w, images/opt/balade-lac-du-salagou-herault-34-1200.avif 1200w" sizes="(max-width: 600px) 50vw, 380px"><source type="image/webp" srcset="images/opt/balade-lac-du-salagou-herault-34-480.webp 480w, images/opt/balade-lac-du-salagou-herault-34-800.webp 800w, images/opt/balade-lac-du-salagou-herault-34-1200.webp 1200w" sizes="(max-width: 600px) 50vw, 380px"><img sizes="(max-width: 600px) 50vw, 380px" decoding="async" src="images/balade lac du salagou herault 34.jpeg" alt="Balade à cheval au bord du Lac du Salagou, Hérault" width="400" height="300" loading="lazy"></picture>
         </div>
         <div class="loc-photo-item">
-          <img src="images/Balade à cheval, lac du Salagou, Arches du Négadis.jpeg" alt="Cavalier au Lac du Salagou, à 20 minutes du gîte L'Arche du Négadis" width="400" height="300" loading="lazy">
+          <picture style="display:contents"><source type="image/avif" srcset="images/opt/balade-a-cheval-lac-du-salagou-arches-du-negadis-480.avif 480w, images/opt/balade-a-cheval-lac-du-salagou-arches-du-negadis-800.avif 800w, images/opt/balade-a-cheval-lac-du-salagou-arches-du-negadis-1200.avif 1200w" sizes="(max-width: 600px) 50vw, 380px"><source type="image/webp" srcset="images/opt/balade-a-cheval-lac-du-salagou-arches-du-negadis-480.webp 480w, images/opt/balade-a-cheval-lac-du-salagou-arches-du-negadis-800.webp 800w, images/opt/balade-a-cheval-lac-du-salagou-arches-du-negadis-1200.webp 1200w" sizes="(max-width: 600px) 50vw, 380px"><img sizes="(max-width: 600px) 50vw, 380px" decoding="async" src="images/Balade à cheval, lac du Salagou, Arches du Négadis.jpeg" alt="Cavalier au Lac du Salagou, à 20 minutes du gîte L'Arche du Négadis" width="400" height="300" loading="lazy"></picture>
         </div>
       </div>
     </div>
@@ -1027,7 +1347,7 @@
   <div class="container">
     <div class="center reveal">
       <span class="eyebrow" style="justify-content:center;">Questions fréquentes</span>
-      <h2>Tout savoir avant de réserver</h2>
+      <h2 class="fx-intertitre-revele" data-fx="intertitre-revele" data-fx-bloc="true" data-fx-em="garder" data-fx-alignement="centre">Tout savoir avant de réserver</h2>
     </div>
     <div class="faq-list reveal">
       <div class="faq-item" data-open="false">
@@ -1063,7 +1383,7 @@
   <div class="container contact-grid">
     <div class="reveal">
       <span class="eyebrow">Contact &amp; réservation</span>
-      <h2>Réservez votre séjour en direct</h2>
+      <h2 class="fx-intertitre-revele" data-fx="intertitre-revele" data-fx-bloc="true" data-fx-em="garder">Réservez votre séjour en direct</h2>
       <p class="lead">
         <strong style="color:var(--cream);">En résumé :</strong> pour vérifier les disponibilités et réserver sans intermédiaire, contactez Sarah et Olivier par téléphone, email ou via le formulaire ci-contre. Réponse sous 24h.
       </p>
@@ -1286,13 +1606,15 @@
   ];
   var lbI = 0;
   var lb = document.getElementById('lightbox');
+  var lbOpt = {"images/Balade à cheval, lac du Salagou, Arches du Négadis.jpeg": "images/opt/balade-a-cheval-lac-du-salagou-arches-du-negadis-1200.webp", "images/balade a cheval herault paulhan 34 .jpeg": "images/opt/balade-a-cheval-herault-paulhan-34-720.webp", "images/balade lac du salagou herault 34.jpeg": "images/opt/balade-lac-du-salagou-herault-34-1200.webp", "images/gite-location-arche-du-negadis-paulhan-herault-34-coucher-soleil-ext.jpg": "images/opt/g-coucher-soleil-ext-1200.webp", "images/gite-location-arche-du-negadis-paulhan-herault-34-coucher-soleil-t2.jpg": "images/opt/g-coucher-soleil-t2-1600.webp", "images/gite-location-arche-du-negadis-paulhan-herault-34-domaine-ext.jpg": "images/opt/g-domaine-ext-1200.webp", "images/gite-location-arche-du-negadis-paulhan-herault-34-domaine-paddock.webp": "images/opt/g-domaine-paddock-1200.webp", "images/gite-location-arche-du-negadis-paulhan-herault-34-exterieur-01.webp": "images/opt/g-exterieur-01-900.webp", "images/gite-location-arche-du-negadis-paulhan-herault-34-exterieur-02.webp": "images/opt/g-exterieur-02-900.webp", "images/gite-location-arche-du-negadis-paulhan-herault-34-exterieur-03.webp": "images/opt/g-exterieur-03-900.webp", "images/gite-location-arche-du-negadis-paulhan-herault-34-exterieur-04.webp": "images/opt/g-exterieur-04-1200.webp", "images/gite-location-arche-du-negadis-paulhan-herault-34-interieur-01.webp": "images/opt/g-interieur-01-900.webp", "images/gite-location-arche-du-negadis-paulhan-herault-34-interieur-05.webp": "images/opt/g-interieur-05-1200.webp", "images/gite-location-arche-du-negadis-paulhan-herault-34-sejour-01.webp": "images/opt/g-sejour-01-1200.webp", "images/gite-location-arche-du-negadis-paulhan-herault-34-sejour-02.webp": "images/opt/g-sejour-02-1200.webp", "images/gite-location-arche-du-negadis-paulhan-herault-34-sejour-03.webp": "images/opt/g-sejour-03-1200.webp", "images/gite-location-arche-du-negadis-paulhan-herault-34-terrasse-01.webp": "images/opt/g-terrasse-01-1200.webp", "images/logo-arche-negadis.png": "images/opt/logo-arche-negadis-192.webp", "images/mini-cheval-ninadja.jpg": "images/opt/mini-cheval-ninadja-1200.webp"};
+  function lbSrc(s) { return lbOpt[decodeURI(s)] || s; }
   var lbEl = document.getElementById('lbImg');
   var lastFocused = null;
 
   window.openLb = function(i) {
     lastFocused = document.activeElement;
     lbI = i;
-    lbEl.src = lbImgs[i].src;
+    lbEl.src = lbSrc(lbImgs[i].src);
     lbEl.alt = lbImgs[i].alt;
     lb.classList.add('open');
     document.body.style.overflow = 'hidden';
@@ -1305,7 +1627,7 @@
   };
   window.navLb = function(d) {
     lbI = (lbI + d + lbImgs.length) % lbImgs.length;
-    lbEl.src = lbImgs[lbI].src;
+    lbEl.src = lbSrc(lbImgs[lbI].src);
     lbEl.alt = lbImgs[lbI].alt;
   };
   lb.addEventListener('click', function(e) { if (e.target === lb) closeLb(); });
@@ -1360,5 +1682,410 @@
 })();
 </script>
 
+<script>
+/*! Bibliothèque d'effets : fx-core.js (code maison, sans dépendance).
+ * Chaque effet s'enregistre par FX.definir('nom', function(el, options){ ... return { detruire(){} } })
+ * et s'applique à tout élément <… data-fx="nom" data-fx-option="valeur">.
+ * Fournit : mouvement réduit, pause hors écran, boucle rAF économe, canvas net (dpr), lecture des couleurs. */
+(function (w, d) {
+  'use strict';
+  var FX = w.FX = w.FX || {};
+  if (FX.version) return;
+  FX.version = '1.0.0';
+  FX.effets = FX.effets || {};
+
+  var mq = w.matchMedia ? w.matchMedia('(prefers-reduced-motion: reduce)') : null;
+  /** true si l'utilisateur demande moins de mouvement (ou ?reduit=1 pour les essais). */
+  FX.reduit = function () {
+    return /[?&]reduit=1\b/.test(w.location.search) || !!(mq && mq.matches);
+  };
+  function marquer() { d.documentElement.classList.toggle('fx-reduit', FX.reduit()); }
+  marquer();
+  if (mq && mq.addEventListener) mq.addEventListener('change', marquer);
+
+  /** Options : data-fx-vitesse="2" -> {vitesse:2}. Nombres et booléens convertis. */
+  FX.options = function (el) {
+    var o = {};
+    for (var i = 0; i < el.attributes.length; i++) {
+      var a = el.attributes[i];
+      if (a.name.indexOf('data-fx-') !== 0) continue;
+      var k = a.name.slice(8).replace(/-([a-z])/g, function (_, c) { return c.toUpperCase(); });
+      var v = a.value;
+      o[k] = v === 'true' ? true : v === 'false' ? false : (v !== '' && !isNaN(v) ? +v : v);
+    }
+    return o;
+  };
+
+  /** Valeur d'une variable CSS sur l'élément (ex. FX.css(el,'--fx-c1','#fff')). */
+  FX.css = function (el, nom, defaut) {
+    var v = getComputedStyle(el).getPropertyValue(nom).trim();
+    return v || defaut;
+  };
+  FX.couleurs = function (el) {
+    return [FX.css(el, '--fx-c1', '#f4c156'), FX.css(el, '--fx-c2', '#e0567a'), FX.css(el, '--fx-c3', '#5b7cfa')];
+  };
+  FX.vitesse = function (el) { return parseFloat(FX.css(el, '--fx-vitesse', '1')) || 1; };
+  /** Couleur CSS quelconque -> [r,g,b] (0..255), via un canvas 1x1. */
+  var cvx;
+  FX.rgb = function (couleur) {
+    cvx = cvx || d.createElement('canvas').getContext('2d', { willReadFrequently: true });
+    cvx.fillStyle = '#000'; cvx.fillStyle = couleur; cvx.fillRect(0, 0, 1, 1);
+    var p = cvx.getImageData(0, 0, 1, 1).data; return [p[0], p[1], p[2]];
+  };
+
+  /** Observe la visibilité : cb(true|false). Retourne une fonction d'arrêt. */
+  FX.visible = function (el, cb, marge) {
+    if (!('IntersectionObserver' in w)) { cb(true); return function () {}; }
+    var io = new IntersectionObserver(function (es) { es.forEach(function (e) { cb(e.isIntersecting, e); }); },
+      { rootMargin: marge || '0px' });
+    io.observe(el);
+    return function () { io.disconnect(); };
+  };
+  /** Appelle cb une seule fois quand el entre à l'écran (seuil en fraction de hauteur). */
+  FX.unefois = function (el, cb, seuil) {
+    if (!('IntersectionObserver' in w)) { cb(); return function () {}; }
+    var io = new IntersectionObserver(function (es) {
+      es.forEach(function (e) { if (e.isIntersecting) { io.disconnect(); cb(); } });
+    }, { threshold: seuil == null ? 0.25 : seuil });
+    io.observe(el);
+    return function () { io.disconnect(); };
+  };
+
+  /** Boucle rAF qui ne tourne que si el est visible ET l'onglet actif ET pas de mouvement réduit.
+   *  frame(t, dt) : t en secondes depuis le départ (temps actif seulement), dt en secondes.
+   *  En mouvement réduit : frame(0, 0) est appelé une fois (image fixe). */
+  FX.boucle = function (el, frame) {
+    var vis = false, id = 0, last = 0, t = 0, arrete = false;
+    function pas(now) {
+      id = 0;
+      var dt = last ? Math.min(0.05, (now - last) / 1000) : 0; last = now; t += dt;
+      frame(t, dt);
+      planifier();
+    }
+    function planifier() {
+      if (!id && !arrete && vis && !d.hidden && !FX.reduit()) id = w.requestAnimationFrame(pas);
+    }
+    function stop() { if (id) w.cancelAnimationFrame(id); id = 0; last = 0; }
+    var off = FX.visible(el, function (v) { vis = v; if (v) planifier(); else stop(); }, '100px');
+    function onVis() { if (d.hidden) stop(); else planifier(); }
+    d.addEventListener('visibilitychange', onVis);
+    if (FX.reduit()) frame(0, 0);
+    return {
+      detruire: function () { arrete = true; stop(); off(); d.removeEventListener('visibilitychange', onVis); },
+      temps: function () { return t; }
+    };
+  };
+
+  /** Canvas net : taille = boîte CSS x devicePixelRatio (plafonné). onResize(largeur, hauteur, dpr) en px CSS. */
+  FX.canvas = function (canvas, onResize, dprMax) {
+    var dpr = 1;
+    function maj() {
+      var r = canvas.getBoundingClientRect();
+      dpr = Math.min(w.devicePixelRatio || 1, dprMax || 2);
+      var W = Math.max(1, Math.round(r.width * dpr)), H = Math.max(1, Math.round(r.height * dpr));
+      if (canvas.width !== W || canvas.height !== H) { canvas.width = W; canvas.height = H; }
+      if (onResize) onResize(r.width, r.height, dpr);
+    }
+    var ro = 'ResizeObserver' in w ? new ResizeObserver(maj) : null;
+    if (ro) ro.observe(canvas); else w.addEventListener('resize', maj);
+    maj();
+    return { detruire: function () { if (ro) ro.disconnect(); else w.removeEventListener('resize', maj); }, dpr: function () { return dpr; } };
+  };
+
+  /** Monte tous les effets trouvés sous racine (idempotent). */
+  FX.monter = function (racine) {
+    var els = (racine || d).querySelectorAll('[data-fx]');
+    Array.prototype.forEach.call(els, function (el) {
+      el._fx = el._fx || {};
+      el.getAttribute('data-fx').split(/\s+/).forEach(function (nom) {
+        if (!nom || el._fx[nom] || !FX.effets[nom]) return;
+        el._fx[nom] = FX.effets[nom](el, FX.options(el)) || {};
+        if (!el._fxPause) {
+          el._fxPause = FX.visible(el, function (v) { el.classList.toggle('fx-horsecran', !v); }, '50px');
+        }
+      });
+    });
+  };
+  /** Démonte les effets de el (appelé par les composants React). */
+  FX.demonter = function (el) {
+    if (!el || !el._fx) return;
+    Object.keys(el._fx).forEach(function (n) { var i = el._fx[n]; if (i && i.detruire) i.detruire(); });
+    el._fx = {};
+    if (el._fxPause) { el._fxPause(); el._fxPause = null; }
+  };
+  /** Enregistre un effet et le monte si la page est prête. */
+  FX.definir = function (nom, init) {
+    FX.effets[nom] = init;
+    if (d.readyState !== 'loading') FX.monter(d);
+  };
+  if (d.readyState === 'loading') d.addEventListener('DOMContentLoaded', function () { FX.monter(d); });
+})(window, document);
+
+/*! ken-burns : lit les options et les pose en variables CSS ; l'animation est en CSS pur.
+ *  Options : data-fx-image (URL, relative à la page), data-fx-origine ("30% 40%"), data-fx-zoom (1.14), data-fx-duree (22, secondes),
+ *  data-fx-dx / data-fx-dy (déplacement en %, -3 / -2), data-fx-grain (true|false), data-fx-vignette (true|false).
+ *  Sans data-fx-image, l'image vient de la variable --fx-image: url(...).
+ *  Image réelle : mettre une <img class="fx-kb-image"> (ou un <picture> qui la contient) dans le bloc, sans data-fx-image ;
+ *  le zoom s'applique à l'<img> (alt, srcset, fetchpriority conservés). Code maison. */
+(function (w, d) {
+  'use strict';
+  if (!w.FX) return;
+  FX.definir('ken-burns', function (el, o) {
+    var img = el.querySelector('.fx-kb-image'), pose = [];
+    function v(nom, val) { el.style.setProperty(nom, val); pose.push(nom); }
+    if (o.image && img && img.tagName !== 'IMG') { img.style.backgroundImage = 'url("' + String(o.image).replace(/"/g, '%22') + '")'; }
+    if (o.origine) v('--fx-kb-origine', o.origine);
+    if (o.zoom) v('--fx-kb-zoom', o.zoom);
+    if (o.duree) v('--fx-kb-duree', o.duree + 's');
+    if (o.dx != null) v('--fx-kb-dx', o.dx + '%');
+    if (o.dy != null) v('--fx-kb-dy', o.dy + '%');
+    return { detruire: function () { pose.forEach(function (n) { el.style.removeProperty(n); }); if (img && o.image) img.style.backgroundImage = ''; } };
+  });
+})(window, document);
+
+/*! heure-doree : place le halo sur le soleil de l'image et lance le coucher. Licence : maison.
+ *  Balisage : <div class="fx-heure-doree" data-fx="heure-doree" aria-hidden="true"></div>, posé dans le même parent que l'image
+ *  (les couches .fx-hd-voile, .fx-hd-soleil, .fx-hd-chaleur sont créées si elles manquent).
+ *  Options : data-fx-x / data-fx-y (position du soleil dans le bloc, en %), ou data-fx-image-x / data-fx-image-y (position du
+ *  soleil DANS la photo, en % de l'image d'origine : recalculée selon object-fit:cover et object-position, au redimensionnement) ;
+ *  data-fx-image (sélecteur de l'image, défaut : la première <img> du parent) ; data-fx-froid (.6), data-fx-duree (2.8 s),
+ *  data-fx-rayon (42 %), data-fx-chaleur (false pour retirer le dégradé chaud du bas). */
+(function () {
+  'use strict';
+  if (!window.FX) return;
+  FX.definir('heure-doree', function (el, o) {
+    var crees = [], tm = 0;
+    ['voile', 'soleil', 'chaleur'].forEach(function (n) {
+      if (n === 'chaleur' && o.chaleur === false) return;
+      if (!el.querySelector('.fx-hd-' + n)) { var i = document.createElement('i'); i.className = 'fx-hd-' + n; el.appendChild(i); crees.push(i); }
+    });
+    if (o.froid != null) el.style.setProperty('--fx-hd-froid', +o.froid);
+    if (o.duree != null) el.style.setProperty('--fx-hd-duree', +o.duree + 's');
+    if (o.rayon != null) el.style.setProperty('--fx-hd-rayon', +o.rayon + '%');
+    function pct(v, def) { var n = parseFloat(v); return isNaN(n) ? def : n / 100; }
+    function placer() {
+      var x = o.x, y = o.y;
+      if (o.imageX != null && o.imageY != null) {
+        var img = (o.image && el.parentNode.querySelector(o.image)) || el.parentNode.querySelector('img');
+        if (img && img.naturalWidth) {
+          var b = el.getBoundingClientRect(), r = img.getBoundingClientRect(), W = r.width, H = r.height;
+          var s = Math.max(W / img.naturalWidth, H / img.naturalHeight), rw = img.naturalWidth * s, rh = img.naturalHeight * s;
+          var pos = (getComputedStyle(img).objectPosition || '50% 50%').split(' ');
+          var px = r.left - b.left + (W - rw) * pct(pos[0], .5) + rw * (+o.imageX / 100);
+          var py = r.top - b.top + (H - rh) * pct(pos[1], .5) + rh * (+o.imageY / 100);
+          x = px / b.width * 100; y = py / b.height * 100;
+        } else if (img && !img.complete) { img.addEventListener('load', placer, { once: true }); }
+      }
+      if (x != null) el.style.setProperty('--fx-hd-x', (+x).toFixed(1) + '%');
+      if (y != null) el.style.setProperty('--fx-hd-y', (+y).toFixed(1) + '%');
+    }
+    function surRedim() { clearTimeout(tm); tm = setTimeout(placer, 120); }
+    placer();
+    window.addEventListener('resize', surRedim);
+    if (!FX.reduit()) el.classList.add('fx-hd-joue');
+    return {
+      rejouer: function () { el.classList.remove('fx-hd-joue'); void el.offsetWidth; if (!FX.reduit()) el.classList.add('fx-hd-joue'); },
+      detruire: function () {
+        clearTimeout(tm); window.removeEventListener('resize', surRedim); el.classList.remove('fx-hd-joue');
+        ['--fx-hd-x', '--fx-hd-y', '--fx-hd-froid', '--fx-hd-duree', '--fx-hd-rayon'].forEach(function (p) { el.style.removeProperty(p); });
+        crees.forEach(function (n) { if (n.parentNode) n.parentNode.removeChild(n); });
+      }
+    };
+  });
+})();
+
+/*! titre-mot-a-mot : le texte du titre est lu dans le HTML, découpé en mots, révélé à l'entrée à l'écran.
+ *  Options : data-fx-fin="degrade|reflet|aucun", data-fx-delai (ms entre mots, 70), data-fx-seuil (0.3),
+ *  data-fx-depart (ms avant le premier mot, 0), data-fx-garder="true" (garde le balisage interne : <em>, <span>, <br> ;
+ *  les mots restent du vrai texte, lus normalement, sans aria-label), data-fx-fin-sur (sélecteur CSS : la finition
+ *  dégradé/reflet ne s'applique qu'à cet enfant, ex. "em"). Méthode : rejouer(). Licence : maison. */
+(function () {
+  FX.definir('titre-mot-a-mot', function (el, o) {
+    var garder = o.garder === true || o.garder === 'true';
+    var html = el.innerHTML, texte = el.textContent.replace(/\s+/g, ' ').trim();
+    var fin = o.fin || 'degrade', delai = o.delai == null ? 70 : +o.delai, depart = +(o.depart || 0), tm = 0, off = null, n = 0;
+    var cls = ['fx-tmm-pret', 'fx-tmm-joue', 'fx-tmm-degrade', 'fx-tmm-reflet'];
+    function cible() { return (o.finSur || o['fin-sur']) ? (el.querySelector(o.finSur || o['fin-sur']) || el) : el; }
+    function nettoyer() { clearTimeout(tm); cls.forEach(function (c) { el.classList.remove(c); var c2 = cible(); if (c2 !== el) c2.classList.remove(c); }); }
+    function restaurer() { if (garder) el.innerHTML = html; else el.textContent = texte; }
+    function terminer() {
+      restaurer(); el.classList.remove('fx-tmm-joue', 'fx-tmm-pret');
+      if (fin === 'degrade' || fin === 'reflet') cible().classList.add('fx-tmm-' + fin);
+    }
+    function mot(m) {
+      var s = document.createElement('span'); s.className = 'fx-tmm-mot';
+      if (!garder) s.setAttribute('aria-hidden', 'true');
+      s.style.setProperty('--d', n++); s.textContent = m; return s;
+    }
+    function decouperNoeud(t) {             // remplace un nœud texte par ses mots (espaces conservés)
+      var frag = document.createDocumentFragment();
+      t.nodeValue.split(/(\s+)/).forEach(function (p) {
+        if (!p) return;
+        frag.appendChild(/^\s+$/.test(p) ? document.createTextNode(p) : mot(p));
+      });
+      t.parentNode.replaceChild(frag, t);
+    }
+    function couper() {
+      nettoyer(); n = 0;
+      el.style.setProperty('--fx-tmm-delai', delai + 'ms'); el.style.setProperty('--fx-tmm-depart', depart + 'ms');
+      if (garder) {
+        el.innerHTML = html;
+        var tw = document.createTreeWalker(el, NodeFilter.SHOW_TEXT, null), noeuds = [], t;
+        while ((t = tw.nextNode())) if (t.nodeValue.trim()) noeuds.push(t);
+        noeuds.forEach(decouperNoeud);
+      } else {
+        var frag = document.createDocumentFragment();
+        texte.split(' ').forEach(function (m, i) { if (i) frag.appendChild(document.createTextNode(' ')); frag.appendChild(mot(m)); });
+        el.textContent = ''; el.appendChild(frag);
+      }
+      el.classList.add('fx-tmm-pret');
+    }
+    function jouer() {
+      el.classList.add('fx-tmm-joue');
+      tm = setTimeout(terminer, ((depart + n * delai + 700) / FX.vitesse(el)) + 150);
+    }
+    if (!garder) el.setAttribute('aria-label', texte);
+    function oter() { if (!garder) el.removeAttribute('aria-label'); el.style.removeProperty('--fx-tmm-delai'); el.style.removeProperty('--fx-tmm-depart'); }
+    if (FX.reduit()) { terminer(); return { rejouer: terminer, detruire: function () { nettoyer(); restaurer(); oter(); } }; }
+    couper();
+    off = FX.unefois(el, jouer, o.seuil == null ? 0.3 : o.seuil);
+    return {
+      rejouer: function () { if (off) off(); couper(); void el.offsetWidth; jouer(); },
+      detruire: function () { if (off) off(); nettoyer(); restaurer(); oter(); }
+    };
+  });
+})();
+
+/*! intertitre-revele : déclenché à l'entrée à l'écran. Le texte reste tel quel dans le DOM.
+ *  Options : data-fx-seuil (0.3) ; data-fx-bloc="true" (display:block + largeur ajustée, ne se colle pas à un repère en ligne) ;
+ *  data-fx-alignement="centre" (titre et soulignement centrés) ; data-fx-em="garder" (les <em> gardent leur couleur,
+ *  --fx-ir-em ou --fx-c1, au lieu du remplissage). Méthode : rejouer(). Licence : maison. */
+(function () {
+  FX.definir('intertitre-revele', function (el, o) {
+    var off = null, opts = [];
+    if (o.bloc === true || o.bloc === 'true') opts.push('fx-ir-bloc');
+    if (o.alignement === 'centre') opts.push('fx-ir-bloc', 'fx-ir-centre');
+    if (o.em === 'garder') opts.push('fx-ir-em');
+    opts.forEach(function (c) { el.classList.add(c); });
+    function vu() { el.classList.add('fx-ir-vu'); }
+    if (FX.reduit()) { el.classList.add('fx-ir-pret', 'fx-ir-vu'); }
+    else { el.classList.add('fx-ir-pret'); off = FX.unefois(el, vu, o.seuil == null ? 0.3 : o.seuil); }
+    return {
+      rejouer: function () {
+        if (off) off(); el.classList.remove('fx-ir-vu'); void el.offsetWidth;
+        requestAnimationFrame(function () { el.classList.add('fx-ir-vu'); });
+      },
+      detruire: function () { if (off) off(); el.classList.remove('fx-ir-pret', 'fx-ir-vu'); opts.forEach(function (c) { el.classList.remove(c); }); }
+    };
+  });
+})();
+
+/*! route-tracee : le tracé SVG du HTML se dessine avec le défilement ; une braise suit la pointe (getPointAtLength).
+ *  Balisage : <div class="fx-route-tracee" data-fx="route-tracee"><svg viewBox="…"><path d="…"/></svg></div>
+ *  Le chemin tracé est .fx-rt-trace, sinon data-fx-route, sinon le dernier <path> ; un rail .fx-rt-fond (copie pâle) et la
+ *  braise sont créés s'ils manquent. Options : braise = false pour la retirer ; debut = position de l'élément dans la
+ *  fenêtre où le tracé commence (0.95 = 95 % de la hauteur) ; etendue = longueur de défilement du tracé, en hauteurs de
+ *  fenêtre (0.6) ; rayon = rayon de la braise (6).
+ *  Mode « relier » : data-fx-relier="<sélecteur>" construit lui-même le SVG, qui passe par le centre des éléments visés
+ *  (cherchés dans le parent de l'élément ; l'élément doit couvrir la zone, ex. position:absolute;inset:0), avec une
+ *  étape (.fx-rt-etape) sur chacun. data-fx-colonne="true" garde x au milieu de l'élément (route verticale le long
+ *  d'une liste) ; data-fx-ondulation = écart des courbes en px (14). Recalculé au redimensionnement. Licence : maison. */
+(function () {
+  'use strict';
+  if (!window.FX) return;
+  var NS = 'http://www.w3.org/2000/svg';
+  FX.definir('route-tracee', function (el, o) {
+    var relier = o.relier ? String(o.relier) : '', svgCree = null;
+    if (relier && !el.querySelector('svg')) {
+      svgCree = document.createElementNS(NS, 'svg'); svgCree.setAttribute('focusable', 'false'); svgCree.setAttribute('aria-hidden', 'true');
+      var pth = document.createElementNS(NS, 'path'); pth.setAttribute('class', 'fx-rt-trace'); svgCree.appendChild(pth);
+      el.appendChild(svgCree);
+    }
+    function tracerRelier() {               // calcule le chemin à partir des positions réelles des éléments visés
+      var cadre = el.getBoundingClientRect(), cibles = (el.parentNode || document).querySelectorAll(relier), pts = [];
+      for (var i = 0; i < cibles.length; i++) {
+        var r = cibles[i].getBoundingClientRect(); if (!r.height) continue;
+        pts.push([o.colonne ? cadre.width / 2 : r.left + r.width / 2 - cadre.left, r.top + r.height / 2 - cadre.top]);
+      }
+      if (pts.length < 2 || !cadre.width) return false;
+      var w = o.ondulation == null ? 14 : +o.ondulation, d = 'M' + pts[0][0].toFixed(1) + ' ' + pts[0][1].toFixed(1), et = '';
+      for (var j = 1; j < pts.length; j++) {
+        var a = pts[j - 1], b = pts[j], dy = b[1] - a[1], cx = (j % 2 ? w : -w);
+        d += ' C ' + (a[0] + cx).toFixed(1) + ' ' + (a[1] + dy * .35).toFixed(1) + ', ' + (b[0] + cx).toFixed(1) + ' ' + (b[1] - dy * .35).toFixed(1) + ', ' + b[0].toFixed(1) + ' ' + b[1].toFixed(1);
+      }
+      pts.forEach(function (p) { et += '<circle class="fx-rt-etape" cx="' + p[0].toFixed(1) + '" cy="' + p[1].toFixed(1) + '" r="4.5"/>'; });
+      var s2 = el.querySelector('svg');
+      s2.setAttribute('viewBox', '0 0 ' + cadre.width.toFixed(1) + ' ' + cadre.height.toFixed(1));
+      s2.setAttribute('width', cadre.width.toFixed(1)); s2.setAttribute('height', cadre.height.toFixed(1));
+      var vieilles = s2.querySelectorAll('.fx-rt-etape'); for (var k = 0; k < vieilles.length; k++) s2.removeChild(vieilles[k]);
+      s2.insertAdjacentHTML('afterbegin', et);
+      var tp = s2.querySelectorAll('.fx-rt-trace, .fx-rt-fond'); for (var m = 0; m < tp.length; m++) tp[m].setAttribute('d', d);
+      return true;
+    }
+    if (relier) tracerRelier();
+    var svg = el.tagName.toLowerCase() === 'svg' ? el : el.querySelector('svg');
+    if (!svg) return {};
+    var trace = svg.querySelector('.fx-rt-trace') || (o.route && svg.querySelector(o.route)) || null;
+    if (!trace) { var ps = svg.querySelectorAll('path'); trace = ps[ps.length - 1]; }
+    if (!trace || !trace.getTotalLength) return {};
+    var crees = [], reduit = FX.reduit(), raf = 0;
+    trace.classList.add('fx-rt-trace');
+    if (!svg.querySelector('.fx-rt-fond')) {
+      var fond = trace.cloneNode(false); fond.removeAttribute('id'); fond.setAttribute('class', 'fx-rt-fond');
+      fond.setAttribute('aria-hidden', 'true'); trace.parentNode.insertBefore(fond, trace); crees.push(fond);
+    }
+    var braise = svg.querySelector('.fx-rt-braise');
+    if (!braise && o.braise !== false) {
+      braise = document.createElementNS(NS, 'circle'); braise.setAttribute('class', 'fx-rt-braise');
+      braise.setAttribute('r', o.rayon == null ? 6 : +o.rayon); braise.setAttribute('aria-hidden', 'true');
+      trace.parentNode.appendChild(braise); crees.push(braise);
+    }
+    if (!trace.getAttribute('d') || !trace.getTotalLength()) return {}; // tracé vide : rien à animer
+    var lg = trace.getTotalLength(), debut = o.debut == null ? 0.95 : +o.debut, etendue = o.etendue == null ? 0.6 : +o.etendue;
+    trace.style.strokeDasharray = lg;
+
+    function progres() {                    // fonction progres() de la démo générale : avance avec la position du bloc
+      var r = svg.getBoundingClientRect(), vh = window.innerHeight || 800;
+      var p = (vh * debut - r.top - r.height * 0.5) / (vh * etendue);
+      return p < 0 ? 0 : p > 1 ? 1 : p;
+    }
+    function maj() {
+      raf = 0;
+      var p = reduit ? 1 : progres();
+      trace.style.strokeDashoffset = lg * (1 - p);
+      if (braise) {
+        var pt = trace.getPointAtLength(lg * p);
+        braise.setAttribute('cx', pt.x); braise.setAttribute('cy', pt.y);
+        braise.style.opacity = !reduit && p > 0.01 && p < 0.99 ? 1 : 0;
+      }
+    }
+    function demander() { if (!raf) raf = window.requestAnimationFrame(maj); }
+    var tmR = 0;
+    function retracer() {                   // mode relier : nouvelles positions après redimensionnement
+      clearTimeout(tmR);
+      tmR = setTimeout(function () { if (tracerRelier()) { lg = trace.getTotalLength(); trace.style.strokeDasharray = lg; demander(); } }, 120);
+    }
+    maj();
+    if (relier) window.addEventListener('resize', retracer);
+    if (!reduit) {
+      window.addEventListener('scroll', demander, { passive: true });
+      window.addEventListener('resize', demander);
+    }
+    return {
+      detruire: function () {
+        if (raf) window.cancelAnimationFrame(raf);
+        window.removeEventListener('scroll', demander); window.removeEventListener('resize', demander);
+        window.removeEventListener('resize', retracer); clearTimeout(tmR);
+        if (svgCree && svgCree.parentNode) svgCree.parentNode.removeChild(svgCree);
+        trace.style.strokeDasharray = trace.style.strokeDashoffset = '';
+        crees.forEach(function (n) { if (n.parentNode) n.parentNode.removeChild(n); });
+      }
+    };
+  });
+})();
+
+</script>
+<script src="js/scrollcraft.js" defer></script>
+<script>addEventListener("DOMContentLoaded",function(){if(window.ScrollCraft)ScrollCraft.mount(document)});</script>
 </body>
 </html>
